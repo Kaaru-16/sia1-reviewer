@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIA1 reviewer</title>
+<meta name="description" content="A reviewer for Systems Integration and Architecture 1 (SIA1), Lessons 4 to 6: a practice quiz that explains every answer, flashcards, and highlighted notes on system interoperability, Application Programming Interface (API) integration, REST and SOAP, scalability and flexibility, load balancing, distributed architecture and testing.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#4fb3e8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17507a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234fb3e8'/%3E%3Cpath d='M18 22h28M18 32h28M18 42h18' stroke='%2310223a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e7eff7);--mut:light-dark(#4a6079,#a3b8cc);--sky:light-dark(#4fb3e8,#17507a);--on:light-dark(#10223a,#f2f8fc);--soft:light-dark(#edf7fd,#10253b);--line:light-dark(#cbe2f1,#24425d);--acc:#ff7a1a;--accs:light-dark(#fff0e4,#3d2510);--ok:light-dark(#0f6fae,#7ccbf3);--oks:light-dark(#dff1fc,#0f3553);--code:light-dark(#f4f9fd,#0d2033);--hl:light-dark(#ffe28a,#5b4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.term,.big{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+p{margin:0 0 12px}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+code{font-size:.9em;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:0 5px}
+pre{margin:0 0 16px;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{font-size:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:var(--sky);color:var(--on)}
+header.top{padding-block:clamp(28px,5vw,56px) 22px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05}
+.lede{font-size:17px;max-width:62ch;margin:14px 0 0}
+.figs{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:20px}
+.figs p{margin:0;font-size:15px}
+.figs b{font:600 30px/1 Outfit,Inter,sans-serif;margin-right:6px}
+#tabs{position:sticky;top:0;z-index:9;background:var(--sky);color:var(--on)}
+#tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+#tabs a{flex:1 0 auto;max-width:200px;min-height:46px;display:grid;place-items:center;padding:8px 14px;border-radius:12px 12px 0 0;font-weight:600;text-decoration:none}
+#tabs a:hover{background:color-mix(in srgb,var(--bg) 30%,transparent)}
+#tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding-bottom:56px}
+.crow,.secnav,#tabs .wrap{scrollbar-width:thin}
+.chips{display:grid;gap:8px;padding:18px 0 14px}
+.crow{display:flex;gap:8px;overflow-x:auto}
+.crow:first-child button{font-weight:600}
+.chips button{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.chips small{font-size:13px;color:var(--mut)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true] small{color:inherit;opacity:.75}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:880px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:20px;padding:clamp(18px,3.4vw,36px)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;font-size:14px;color:var(--mut);margin:0 0 14px}
+.tag{background:var(--bg);color:var(--ink);border-radius:999px;padding:2px 12px;font-size:14px}
+.qtext{font-size:clamp(21px,2.6vw,27px);line-height:1.25;margin:0 0 18px}
+.card pre{background:var(--bg)}
+.ch{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ch button{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;padding:12px 14px;min-height:54px;background:var(--bg);border:2px solid var(--line);border-radius:14px;font-size:16px;line-height:1.45}
+.ch button b{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--soft);font-size:14px}
+.ch button:hover:not(:disabled){border-color:var(--sky)}
+.ch button:disabled{cursor:default;color:var(--ink)}
+.ch .ok{border-color:var(--ok);background:var(--oks)}
+.ch .ok b{background:var(--ok);color:var(--bg)}
+.ch .no{border-color:var(--acc);background:var(--accs)}
+.ch .no b{background:var(--acc);color:#10223a}
+.ch .dim{opacity:.55}
+.fb{margin:18px 0 0;padding:14px 16px;border-radius:14px}
+.fb.ok{background:var(--oks)}
+.fb.no{background:var(--accs)}
+.hint{color:var(--mut);font-size:14px;margin:14px 0 0}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:14px;background:var(--acc);color:#10223a;font-weight:600}
+.go:hover{filter:brightness(1.06)}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.side{display:grid;gap:22px}
+.side h3{font-size:18px;margin-bottom:10px}
+.score{margin:0 0 8px;font-size:15px}
+.score b{font:600 40px/1 Outfit,Inter,sans-serif;margin-right:4px}
+.trk{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.trk>span{display:block;height:100%;background:var(--sky);border-radius:inherit}
+.trk>.hi{background:var(--acc)}
+.mut{color:var(--mut);font-size:14px}
+.sel{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+select{font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.m{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;background:none;border:0;text-align:left;font-size:15px}
+.m .trk{grid-column:1/-1}
+.m b{font-size:14px;color:var(--mut);font-weight:600}
+.m[aria-pressed=true]>span:first-child{font-weight:600;text-decoration:underline}
+.big{font-size:clamp(34px,5vw,48px);margin:4px 0 14px}
+.rev{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.rev li{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.rev pre{margin:0;font-size:13px}
+.rev em{font-style:normal;color:var(--mut);font-size:14px}
+.card h3{font-size:20px;margin-top:8px}
+.fcw{max-width:780px}
+.fc{background:var(--sky);color:var(--on);border-radius:22px;min-height:300px;padding:clamp(22px,4.5vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px;cursor:pointer}
+.fc .meta{margin:0}
+.term{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:0}
+.ans{background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 18px;font-size:18px;margin:0}
+.fc .hint{color:inherit;opacity:.85;font-size:15px;margin:0}
+.ans p{margin:0}
+.acr{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px;line-height:1.4}
+.acr dt{display:inline;font-weight:700;margin-right:.35em}
+.acr dt::after{content:":"}
+.acr dd{display:inline;margin:0}
+.acrall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:28px;margin:14px 0 0}
+.acrall div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.acrall dt{font-weight:700}
+.acrall dd{margin:0}
+.fcb{margin:16px 0 8px}
+.fcb .go,.fcb .btn{flex:1 1 140px}
+.small{font-size:13px}
+.secnav{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px}
+.secnav a{flex:none;min-height:44px;display:grid;place-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px}
+.note{padding-block:30px;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.note h2{font-size:clamp(25px,3.4vw,34px);margin-bottom:12px;max-width:32ch}
+.note h3{font-size:20px;margin:26px 0 12px}
+.note>p,.note li{max-width:72ch}
+.flow{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:12px 22px}
+.flow li{flex:1 1 150px;position:relative;background:var(--soft);border-radius:14px;padding:12px 14px}
+.flow li,.box,.pair>div,.term,.qtext,.ch span{overflow-wrap:break-word}
+.flow li+li::before{content:"\2192";position:absolute;left:-17px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mut)}
+.flow b{display:block;font-weight:600}
+.flow span{display:block;font-size:14px;color:var(--mut)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:0 0 14px}
+.pair>div,.box{border-radius:14px;padding:14px 16px}
+.pair>div{background:var(--soft)}
+.box{border:1px solid var(--line)}
+.pair h4,.box h4{font-size:17px;margin-bottom:6px}
+.pair p,.box p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 14px}
+.mix{padding-left:20px;margin:0}
+.mix li{margin:6px 0}
+.code{margin:0 0 16px}
+.code pre{margin:0}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;color:var(--mut)}
+.flag{background:var(--accs);border-radius:12px;padding:12px 14px;font-size:15px;margin:14px 0 0}
+footer.top{padding-block:28px}
+footer p{margin:0;max-width:80ch;font-size:15px}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.legend{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.chipline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chipline span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:15px}
+.tbl{width:100%;max-width:560px;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:14px;font-weight:600;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.kick{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--mut)}
+header .kick{color:inherit;opacity:.85;font-size:15px}
+.ex{font-size:14px;color:var(--mut)}
+.pair p+p,.box p+p{margin-top:8px}
+.key{max-width:72ch;border-left:4px solid var(--sky);padding:4px 0 4px 12px;font-weight:600}
+.secnav span{flex:none;align-self:center;padding:0 2px 0 10px;font-size:13px;font-weight:700;color:var(--mut)}
+.secnav span:first-child{padding-left:0}
+.m.ml>span:first-child{font-weight:700}
+.m.mt{padding-left:14px}
+.tbl.cmp{max-width:860px}
+.tbl.cmp tr>th:first-child{width:5.5em}
+.req{display:grid;gap:8px;margin:0 0 14px;max-width:760px}
+.req>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 14px}
+.req b{grid-row:span 2}
+.req>div>code{justify-self:start}
+@media(max-width:540px){.req>div{grid-template-columns:minmax(0,1fr)}.req b{grid-row:auto}}
+.srv{display:flex;align-items:flex-end;gap:5px;height:50px;margin:0 0 10px}
+.srv i{width:22px;height:28px;border:2px solid var(--ink);border-radius:5px;background:linear-gradient(var(--ink),var(--ink)) 4px 5px/10px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) 4px 10px/10px 2px no-repeat,var(--bg)}
+.srv i.big{width:30px;height:50px}
+.srv em{font-style:normal;font-weight:700;line-height:28px;color:var(--mut);margin:0 6px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <p class="kick">INTE 301 reviewer · Lessons 4, 5 and 6</p>
+  <h1>Systems Integration &amp; Architecture 1 (SIA1)</h1>
+  <p class="lede">Practice questions that explain every answer, flashcards and highlighted notes, built from your Lesson 4 to 6 slides.</p>
+  <div class="figs"><p><b id="nq">0</b>practice questions</p><p><b id="nf">0</b>flashcards</p><p><b id="nt">10</b>topics</p></div>
+ </div>
+</header>
+<nav id="tabs" aria-label="Views"><div class="wrap">
+ <a href="#quiz" id="t-quiz">Quiz</a><a href="#cards" id="t-cards">Flashcards</a><a href="#notes" id="t-notes">Notes</a>
+</div></nav>
+<main>
+
+<section id="v-quiz" class="view">
+ <div class="wrap">
+  <div class="chips" id="qchips" role="group" aria-label="Quiz lesson or topic"></div>
+  <div class="qgrid">
+   <article class="card" id="qcard"><p>Loading questions…</p></article>
+   <aside class="side">
+    <div>
+     <h3>This round</h3>
+     <p class="score"><b id="sc">0</b>correct of <span id="sa">0</span> answered</p>
+     <span class="trk"><span id="sbar"></span></span>
+     <p class="mut" id="sleft"></p>
+     <div class="row">
+      <button type="button" class="btn" id="newr">New round</button>
+      <button type="button" class="btn" id="missed">Practice missed</button>
+     </div>
+    </div>
+    <label class="sel" for="size">Questions per round
+     <select id="size"><option value="10">10</option><option value="20" selected>20</option><option value="0">All in this selection</option></select>
+    </label>
+    <div>
+     <h3>Right on your last try</h3>
+     <div id="mastery"></div>
+     <button type="button" class="link" id="clear">Clear quiz history</button>
+    </div>
+    <p class="mut small">Keys: 1–4 or A–D to answer, Enter for next. New rounds serve questions you haven't got right yet first.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section id="v-cards" class="view" hidden>
+ <div class="wrap">
+  <div class="chips" id="cchips" role="group" aria-label="Flashcard lesson or topic"></div>
+  <div class="fcw">
+   <div class="fc" id="fc"></div>
+   <div class="row fcb">
+    <button type="button" class="go" id="flip">Show answer</button>
+    <button type="button" class="btn" id="again">Again</button>
+    <button type="button" class="go" id="got">Got it</button>
+   </div>
+   <p class="mut" id="fcstat"></p>
+   <div class="row"><button type="button" class="link" id="undo">Undo last</button><button type="button" class="link" id="fcreset">Reset known cards in this selection</button></div>
+   <p class="mut small">Keys: Space shows the answer, 1 = again, 2 = got it. "Again" brings the card back a few cards later.</p>
+  </div>
+ </div>
+</section>
+
+<section id="v-notes" class="view" hidden>
+ <div class="wrap">
+  <nav class="secnav scroll" aria-label="Note sections"><span>Lesson 4</span><a href="#n-interop">Interoperability</a><a href="#n-levels">Four levels</a><a href="#n-api">APIs &amp; integration</a><a href="#n-patterns">Patterns &amp; benefits</a><a href="#n-methods">Methods &amp; components</a><a href="#n-types">REST vs SOAP</a><span>Lesson 5</span><a href="#n-scale">Scalability &amp; flexibility</a><a href="#n-principles">Design principles</a><a href="#n-lb">Load balancing &amp; distributed</a><span>Lesson 6</span><a href="#n-testing">Testing &amp; maintenance</a><span>Review</span><a href="#n-sum">Summary</a><a href="#n-acr">Acronyms A to Z</a></nav>
+  <p class="legend"><mark>Highlighted</mark> text marks the facts most likely to come up on a quiz or exam.</p>
+
+  <article class="note" id="n-interop">
+   <p class="kick">Lesson 4 · System Interoperability and Application Programming Interface (API) Integration</p>
+   <h2>System interoperability</h2>
+   <p><mark>System interoperability is the capacity of multiple information systems, built with different technologies, data structures or vendors, to communicate, exchange data and perform coordinated functions.</mark></p>
+   <p>It is not just about sending data. <mark>True interoperability means the systems can interpret, understand and use the data meaningfully.</mark></p>
+   <h3>The four challenges it addresses</h3>
+   <div class="grid">
+    <div class="box"><h4>Data fragmentation</h4><p>The same information is split across separate systems.</p></div>
+    <div class="box"><h4>Inconsistent file formats</h4><p>Each system stores its data in its own way.</p></div>
+    <div class="box"><h4>Redundant processes</h4><p>The same work, like encoding, is done again and again.</p></div>
+    <div class="box"><h4>Incompatible software platforms</h4><p>Systems built on platforms that can't work together.</p></div>
+   </div>
+   <h3>The school example</h3>
+   <div class="pair">
+    <div><h4>Systems that don't communicate</h4><p>Enrollment has your name and subjects. Accounting needs the same info to calculate your fees. Grading needs your details to store your grades. <mark>Staff type your info again and again: slow, messy and prone to errors.</mark></p></div>
+    <div><h4>Interoperable systems</h4><p><mark>You encode your info once</mark> and all systems share the data automatically. Everything becomes fast, clean and accurate.</p></div>
+   </div>
+   <h3>Why organizations need it</h3>
+   <p>Organizations rarely operate on a single system. They use ecosystems of platforms:</p>
+   <div class="chipline"><span>Human Resources (HR) system</span><span>Payroll system</span><span>Inventory system</span><span>Customer Relationship Management (CRM)</span><span>Government compliance systems</span></div>
+   <p><mark>Interoperability makes these systems behave like one unified environment.</mark></p>
+   <h3>Best applications</h3>
+   <table class="tbl">
+    <tr><th>Field</th><th>Where interoperability is used</th></tr>
+    <tr><td>Government</td><td>Electronic government (eGov) services, national identification (ID) systems</td></tr>
+    <tr><td>Healthcare</td><td>Electronic Medical Record and Electronic Health Record (EMR/EHR) exchanges</td></tr>
+    <tr><td>Banking &amp; finance</td><td>Inter-bank connections, Anti-Money Laundering (AML) data sharing</td></tr>
+    <tr><td>Education</td><td>Enrolment, Learning Management System (LMS) and grading systems syncing</td></tr>
+    <tr><td>E-commerce</td><td>Marketplace + logistics + payment gateways</td></tr>
+   </table>
+   <p><mark>Interoperability is the foundation of digital transformation.</mark></p>
+  </article>
+
+  <article class="note" id="n-levels">
+   <p class="kick">Lesson 4</p>
+   <h2>The four levels of interoperability</h2>
+   <p>To understand interoperability, look at how systems align on different layers. Each level answers one question.</p>
+   <ol class="flow">
+    <li><b>1. Technical</b><span>Can they connect?</span></li>
+    <li><b>2. Syntactic</b><span>Same format?</span></li>
+    <li><b>3. Semantic</b><span>Same meaning?</span></li>
+    <li><b>4. Organizational</b><span>Do the people agree to share?</span></li>
+   </ol>
+   <div class="grid">
+    <div class="box"><h4>1. Technical interoperability</h4><p><mark>The baseline.</mark> Can the systems connect physically or through the internet? They exchange signals or messages using <mark>hardware, networks and communication protocols</mark>.</p><p class="ex">Like two phones using the same charger cable.</p></div>
+    <div class="box"><h4>2. Syntactic interoperability</h4><p>Do they use the same format? The systems <mark>agree on the format or structure of the data</mark>, for example both use JavaScript Object Notation (JSON) or Extensible Markup Language (XML).</p><p class="ex">Like both people speaking in sentences, not scattered words.</p></div>
+    <div class="box"><h4>3. Semantic interoperability</h4><p>Do they understand the meaning of the data the same way? This goes deeper: <mark>the meaning of the data is consistent across systems</mark>.</p><p class="ex">If one system says "Birthday", the other must know it means "date of birth".</p></div>
+    <div class="box"><h4>4. Organizational interoperability</h4><p>Do the people and companies agree to share data? <mark>Policies, workflows and procedures align</mark> to support data exchange.</p><p class="ex">Like two companies signing a contract so they can share customer information.</p></div>
+   </div>
+   <h3>Mix-ups</h3>
+   <ul class="mix">
+    <li><b>Syntactic vs semantic:</b> syntactic is the <mark>format</mark> (JSON or XML); semantic is the <mark>meaning</mark> ("Birthday" = "date of birth").</li>
+    <li><b>Technical vs syntactic:</b> a working connection (cable, network, protocol) vs an agreed data format.</li>
+    <li><b>Organizational</b> is about people, policies and agreements, not technology.</li>
+   </ul>
+  </article>
+
+  <article class="note" id="n-api">
+   <p class="kick">Lesson 4</p>
+   <h2>Application Programming Interfaces (APIs)</h2>
+   <p><mark>An API is a set of rules and protocols that define how one system interacts with another system programmatically.</mark></p>
+   <h3>What an API specifies</h3>
+   <div class="chipline"><span>What data can be requested</span><span>The structure of requests</span><span>How the system responds</span><span>Security requirements</span><span>Rate limits</span><span>Available operations</span></div>
+   <p><mark>APIs are the "contracts" between systems.</mark></p>
+   <h3>The waiter analogy</h3>
+   <p>An API is like a waiter in a restaurant. You tell the waiter what you want, and the waiter brings your order from the kitchen. <mark>You don't need to enter the kitchen, or even know how the cooking works.</mark></p>
+   <table class="tbl">
+    <tr><th>In the restaurant</th><th>In systems</th></tr>
+    <tr><td>You, ordering</td><td>The system that requests information</td></tr>
+    <tr><td><mark>The waiter</mark></td><td><mark>The API</mark>, which carries the request and brings back the result</td></tr>
+    <tr><td>The kitchen</td><td>The other system, which has the data</td></tr>
+    <tr><td>Your order</td><td>Exactly what you asked for</td></tr>
+   </table>
+   <h3>API integration</h3>
+   <p><mark>API integration is the process of connecting two or more systems using APIs so they can share data and work together automatically.</mark></p>
+   <ul class="mix">
+    <li>A website calling the PayPal API to process payments</li>
+    <li>A mobile app using the Google Maps API to show your location</li>
+    <li>An online store using a shipping company's API to get tracking numbers</li>
+   </ul>
+   <h3>How APIs enable integration</h3>
+   <div class="grid">
+    <div class="box"><h4>Data exchange</h4><p>One system <mark>retrieves data</mark> from another.</p></div>
+    <div class="box"><h4>Function invocation</h4><p>One system <mark>triggers a process</mark> in another.</p></div>
+    <div class="box"><h4>Event notifications</h4><p>One system <mark>alerts another when something happens</mark>.</p></div>
+   </div>
+   <p>Everyday examples, all possible because of APIs: logging in to another app with Facebook or Google, online stores sending your order to couriers like LBC or J&amp;T automatically, weather apps getting live updates, and mobile banking apps showing your real-time balance.</p>
+  </article>
+
+  <article class="note" id="n-patterns">
+   <p class="kick">Lesson 4</p>
+   <h2>Integration patterns and why they matter</h2>
+   <h3>Common Application Programming Interface (API) integration patterns</h3>
+   <div class="grid">
+    <div class="box"><h4>Request-response</h4><p><mark>System A sends a request; System B returns data.</mark></p><p class="ex">A starts it by asking.</p></div>
+    <div class="box"><h4>Webhook / event-driven</h4><p><mark>System B sends data to System A when events occur.</mark></p><p class="ex">B starts it when something happens.</p></div>
+    <div class="box"><h4>Middleware API gateway integration</h4><p><mark>A central gateway manages traffic</mark> between multiple systems.</p></div>
+    <div class="box"><h4>Microservices integration</h4><p><mark>Small independent services</mark> communicate via APIs.</p></div>
+   </div>
+   <h3>Why API integration matters</h3>
+   <div class="grid">
+    <div class="box"><h4>Automation</h4><p>Actions happen instantly, like an email sent automatically after a purchase.</p></div>
+    <div class="box"><h4>Real-time data</h4><p>Systems stay updated at the same time.</p></div>
+    <div class="box"><h4>Faster development</h4><p>Developers reuse existing services instead of building everything from scratch.</p></div>
+    <div class="box"><h4>Scalability</h4><p>Easier to add new features without rewriting the entire system.</p></div>
+   </div>
+   <p class="flag">Watch the word: this Lesson 4 slide puts "easier to add new features" under <b>scalability</b>. Lesson 5 defines scalability as handling growth (more users) and calls ease of change <b>flexibility</b>. Answer with the word that the question's lesson uses.</p>
+  </article>
+
+  <article class="note" id="n-methods">
+   <p class="kick">Lesson 4</p>
+   <h2>Methods and components</h2>
+   <p>Application Programming Interfaces (APIs) often use the standard HyperText Transfer Protocol (HTTP) methods:</p>
+   <table class="tbl">
+    <tr><th>Method</th><th>Does</th><th>For example</th></tr>
+    <tr><td><code>GET</code></td><td><mark>Retrieve</mark> data</td><td>Show user 105's details</td></tr>
+    <tr><td><code>POST</code></td><td><mark>Create</mark> data</td><td>Add a new user</td></tr>
+    <tr><td><code>PUT</code></td><td><mark>Update</mark> data</td><td>Save user 105's whole edited record</td></tr>
+    <tr><td><code>PATCH</code></td><td><mark>Partial update</mark></td><td>Change only user 105's email</td></tr>
+    <tr><td><code>DELETE</code></td><td><mark>Remove</mark> data</td><td>Delete user 105</td></tr>
+   </table>
+   <p>The lesson's example: <code>GET https://api.example.com/users/105</code> <mark>returns a JavaScript Object Notation (JSON) response containing user information</mark>.</p>
+   <h3>Components of an API interaction</h3>
+   <div class="req">
+    <div><b>Endpoint</b><span><mark>The Uniform Resource Locator (URL) of the specific resource</mark></span><code>https://api.example.com/users/105</code></div>
+    <div><b>Method</b><span>The type of request</span><code>GET</code></div>
+    <div><b>Headers</b><span><mark>Metadata</mark>, such as authentication keys</span><code>Authorization: Bearer abc123</code></div>
+    <div><b>Body / payload</b><span><mark>Data sent to the server</mark>, for example with a <code>POST</code></span><code>{"name": "Ana Cruz"}</code></div>
+    <div><b>Response code</b><span>The status of the request</span><code>200</code></div>
+    <div><b>Response body</b><span><mark>Data returned</mark></span><code>{"id": 105, "name": "Ana Cruz"}</code></div>
+   </div>
+   <p>The slides list the response codes 200, 404 and 500. Their standard meanings: <mark>200 = success, 404 = not found, 500 = server error</mark>.</p>
+   <h3>Mix-ups</h3>
+   <ul class="mix">
+    <li><b><code>PUT</code> vs <code>PATCH</code>:</b> update vs <mark>partial</mark> update.</li>
+    <li><b><code>POST</code> vs <code>PUT</code>:</b> create something new vs update what exists.</li>
+    <li><b>Body vs response body:</b> the data you send vs the data you get back.</li>
+    <li><b>Headers vs body:</b> metadata about the request (like keys) vs the data itself.</li>
+   </ul>
+  </article>
+
+  <article class="note" id="n-types">
+   <p class="kick">Lesson 4</p>
+   <h2>Types of Application Programming Interfaces (APIs)</h2>
+   <div class="pair">
+    <div><h4>Representational State Transfer (REST)</h4><p>A <mark>lightweight, flexible and modern API style</mark> commonly used in web and mobile systems.</p><p class="ex">Like texting someone with simple, short messages: "Where are you?" "At home."</p></div>
+    <div><h4>Simple Object Access Protocol (SOAP)</h4><p>An <mark>older but very secure protocol</mark> used mostly in enterprise and government systems.</p><p class="ex">Like writing a formal letter with complete format, rules and requirements.</p></div>
+   </div>
+   <table class="tbl cmp">
+    <tr><th></th><th>REST</th><th>SOAP</th></tr>
+    <tr><th>Format</th><td>Supports multiple formats, <mark>mostly JavaScript Object Notation (JSON)</mark></td><td><mark>Extensible Markup Language (XML) only</mark></td></tr>
+    <tr><th>Rules</th><td>Uses common web methods: <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code></td><td><mark>Strict rules and standards</mark></td></tr>
+    <tr><th>Speed</th><td><mark>Easy to build and fast to respond</mark></td><td><mark>Slower, but more reliable and secure</mark></td></tr>
+    <tr><th>Used in</th><td>Websites, mobile apps and cloud systems</td><td>Financial or mission-critical operations</td></tr>
+    <tr><th>Example</th><td>A weather app getting live data (below). REST also powers Facebook, Instagram and YouTube.</td><td>Bank-to-bank online funds transfers, because of strict validation and high security</td></tr>
+    <tr><th>Connects</th><td>Modern, web-based apps that need <mark>speed and flexibility</mark></td><td>Large, sensitive or mission-critical systems that need <mark>guaranteed reliability and strict security</mark></td></tr>
+   </table>
+   <p>The lesson's REST example: a mobile app requests <code>GET https://api.weather.com/location=Manila</code> and gets weather data back in JSON.</p>
+   <p><mark>Both act as bridges that help systems understand and communicate with each other, enabling interoperability.</mark> REST and SOAP are the most common ways systems connect, each suited to different needs.</p>
+  </article>
+
+  <article class="note" id="n-scale">
+   <p class="kick">Lesson 5 · Scalability and Flexibility in System Design</p>
+   <h2>Scalability and flexibility</h2>
+   <h3>Why do systems fail when user demand suddenly increases?</h3>
+   <ul class="mix">
+    <li>Too many users access the system at the same time</li>
+    <li>Servers are not designed to handle heavy traffic</li>
+    <li>There was no proper testing before deployment</li>
+   </ul>
+   <p>That is why <mark>scalability, flexibility and testing are essential</mark>. In online shopping platforms, banking systems or government portals, failure can mean <mark>lost money, loss of trust and poor user experience</mark>.</p>
+   <h3>Scalability: the system can grow</h3>
+   <p><mark>Scalability is a system's ability to handle growth.</mark> A website that works well for 100 users might slow down or crash when 10,000 users access it at the same time. A scalable system handles that increase without major problems. In real life: <mark>opening more counters in a store</mark> when there are many customers.</p>
+   <div class="pair">
+    <div><div class="srv" aria-hidden="true"><i></i><em>→</em><i class="big"></i></div><h4>Vertical scaling (scaling up)</h4><p><mark>Improve a single server</mark> by adding more Central Processing Unit (CPU) power, memory or storage. <mark>Easier, but has limits.</mark></p></div>
+    <div><div class="srv" aria-hidden="true"><i></i><em>→</em><i></i><i></i><i></i></div><h4>Horizontal scaling (scaling out)</h4><p><mark>Add more servers</mark> to share the workload. <mark>More flexible and commonly used</mark> in modern systems.</p></div>
+   </div>
+   <h3>Flexibility: the system is easy to change</h3>
+   <p><mark>Flexibility is how easy it is to change or improve the system.</mark> A flexible system lets developers add new features, update existing ones or fix problems <mark>without breaking the entire system</mark>. Think of <mark>a building with removable walls</mark>: you can make changes without demolishing the whole structure. Flexible systems are built in parts; each part has a specific role and does not depend too much on the others.</p>
+   <div class="chipline"><span>Adding new features</span><span>Integrating third-party services</span><span>Changing business rules or workflows</span></div>
+  </article>
+
+  <article class="note" id="n-principles">
+   <p class="kick">Lesson 5</p>
+   <h2>Key design principles</h2>
+   <p>These principles make a system both scalable and flexible.</p>
+   <div class="grid">
+    <div class="box"><h4>Modular design</h4><p>The system is divided into <mark>smaller parts (modules)</mark>. Each part has <mark>a specific job</mark>.</p></div>
+    <div class="box"><h4>Loose coupling and high cohesion</h4><p>Modules are <mark>independent</mark> (loose coupling) but <mark>focused on one task</mark> (high cohesion). Changes in one part do not heavily affect others.</p></div>
+    <div class="box"><h4>Application Programming Interfaces (APIs) and microservices</h4><p>APIs let systems or components <mark>communicate clearly</mark>. Microservices <mark>break systems into small, independent services</mark>.</p></div>
+    <div class="box"><h4>Cloud-ready and platform-independent design</h4><p>Systems are designed to <mark>run on cloud environments and across different platforms</mark>, which makes scaling and deployment easier.</p></div>
+   </div>
+   <h3>Mix-ups</h3>
+   <ul class="mix">
+    <li><b>Coupling vs cohesion:</b> coupling is how much modules depend on each other (keep it <mark>loose</mark>); cohesion is how focused one module is (keep it <mark>high</mark>).</li>
+    <li><b>Microservices</b> appear in both lessons: as an integration pattern in Lesson 4 and as a design principle here. Same idea: small, independent services that talk through APIs.</li>
+   </ul>
+  </article>
+
+  <article class="note" id="n-lb">
+   <p class="kick">Lesson 5</p>
+   <h2>Load balancing and distributed architecture</h2>
+   <h3>Load balancing</h3>
+   <p>To support scalability, systems often use load balancing. <mark>Load balancing means distributing work across multiple servers so that no single server gets overwhelmed.</mark> Instead of all users connecting to one server, a load balancer directs users to the servers that are available. This makes the system faster and more reliable: <mark>if one server fails, the others can still handle the requests.</mark></p>
+   <p class="key">Key point: <mark>the goal is to share the workload.</mark></p>
+   <ol class="flow">
+    <li><b>1. Users send requests</b><span>Open a website, log in, place an order</span></li>
+    <li><b>2. The load balancer receives them first</b><span>Every request goes to it</span></li>
+    <li><b>3. It forwards each request</b><span>To an available server</span></li>
+    <li><b>4. A server is busy or down?</b><span>Traffic is redirected to the others</span></li>
+   </ol>
+   <h3>Distributed architecture</h3>
+   <p><mark>In a distributed system, different parts of the system run on different computers or servers</mark>, which may even be in different places around the world. This setup improves <mark>performance, reliability and scalability</mark>. If one part goes down, the rest can continue to function.</p>
+   <p class="key">Key point: <mark>the goal is to avoid having a single point of failure.</mark></p>
+   <div class="grid">
+    <div class="box"><h4>Server for users</h4><p>Accounts and logins</p></div>
+    <div class="box"><h4>Server for payments</h4><p>Processes payments</p></div>
+    <div class="box"><h4>Server for data storage</h4><p>Keeps the data</p></div>
+   </div>
+   <p>The servers <mark>communicate with each other over a network</mark>, and <mark>the failure of one part doesn't shut down the entire system</mark>.</p>
+   <h3>Mix-up</h3>
+   <ul class="mix">
+    <li><b>Load balancing vs distributed architecture:</b> load balancing spreads <mark>the same work</mark> over several servers (goal: share the workload). Distributed architecture puts <mark>different functions</mark> on different servers (goal: no single point of failure).</li>
+   </ul>
+  </article>
+
+  <article class="note" id="n-testing">
+   <p class="kick">Lesson 6 · Testing and Maintaining Integrated Systems</p>
+   <h2>The three levels of testing</h2>
+   <p>Once a system is built, it must be tested and maintained to make sure it works correctly. <mark>Testing helps identify problems before users experience them.</mark></p>
+   <ol class="flow">
+    <li><b>1. Unit testing</b><span>Test small parts</span></li>
+    <li><b>2. Integration testing</b><span>Test connections</span></li>
+    <li><b>3. System testing</b><span>Test everything</span></li>
+   </ol>
+   <div class="grid">
+    <div class="box"><h4>Unit testing</h4><p><mark>The first level.</mark> It tests <mark>individual parts</mark>, such as a single function or feature, each on its own to make sure it behaves as expected. <mark>Usually done by developers.</mark></p><p>Purpose: <mark>catch errors early</mark>, when problems are easier and cheaper to fix.</p><p class="ex">Before serving a full meal, you taste the soup, rice and dish separately.</p></div>
+    <div class="box"><h4>Integration testing</h4><p>Different parts are tested <mark>together</mark> to see if they work properly when connected. Even if each part works fine on its own, problems can occur when they interact. It checks <mark>communication between modules, data flow and connections</mark>.</p><p class="ex">Your charger works and your phone works, but plugged together the phone doesn't charge: an integration problem.</p></div>
+    <div class="box"><h4>System testing</h4><p>It tests <mark>the entire system as a whole</mark>: does it meet its requirements and work correctly in real-world situations? It includes <mark>performance, security and usability</mark> tests.</p><p>Purpose: make sure the system is <mark>ready for users</mark> and behaves as expected.</p><p class="ex">You test the entire car by driving it: engine, brakes, lights and steering all together.</p></div>
+   </div>
+   <h3>Why testing and maintenance matter</h3>
+   <ul class="mix">
+    <li>Prevents system crashes and failures</li>
+    <li>Ensures system security and reliability</li>
+    <li>Helps systems handle growth and updates</li>
+    <li>Improves user trust and satisfaction</li>
+   </ul>
+   <p class="key"><mark>Without proper testing, even a scalable system can fail.</mark></p>
+  </article>
+
+  <article class="note" id="n-sum">
+   <h2>Summary: one line each</h2>
+   <h3>Lesson 4: interoperability and Application Programming Interface (API) integration</h3>
+   <ul class="mix">
+    <li><b>Interoperability</b> ensures systems can work together.</li>
+    <li><b>API integration</b> makes this possible by enabling automated data exchange.</li>
+    <li><b>Representational State Transfer (REST) and Simple Object Access Protocol (SOAP)</b> are the most common ways systems connect, each suited to different needs.</li>
+   </ul>
+   <h3>Lessons 5 and 6: scalability, flexibility and testing</h3>
+   <table class="tbl">
+    <tr><td><b>Scalability</b></td><td>The system can grow</td></tr>
+    <tr><td><b>Flexibility</b></td><td>The system is easy to change</td></tr>
+    <tr><td><b>Load balancing</b></td><td>Sharing work among servers</td></tr>
+    <tr><td><b>Distributed systems</b></td><td>Many computers working together</td></tr>
+    <tr><td><b>Unit testing</b></td><td>Test small parts</td></tr>
+    <tr><td><b>Integration testing</b></td><td>Test connections</td></tr>
+    <tr><td><b>System testing</b></td><td>Test everything</td></tr>
+   </table>
+   <p>Scalable and flexible systems are designed to grow and adapt over time. Load balancing and distributed architectures help systems handle heavy usage. Testing makes sure everything works properly and keeps working as the system evolves.</p>
+  </article>
+
+  <article class="note" id="n-acr">
+   <h2>Acronyms A to Z: what each one stands for</h2>
+   <p>Every acronym used in this reviewer. The notes spell each one out the first time it appears in a section, and each quiz explanation and flashcard answer lists the ones it uses.</p>
+   <dl class="acrall">
+    <div><dt>AML</dt><dd>Anti-Money Laundering</dd></div>
+    <div><dt>API</dt><dd>Application Programming Interface</dd></div>
+    <div><dt>CPU</dt><dd>Central Processing Unit</dd></div>
+    <div><dt>CRM</dt><dd>Customer Relationship Management</dd></div>
+    <div><dt>eGov</dt><dd>Electronic government</dd></div>
+    <div><dt>EHR</dt><dd>Electronic Health Record</dd></div>
+    <div><dt>EMR</dt><dd>Electronic Medical Record</dd></div>
+    <div><dt>HR</dt><dd>Human Resources</dd></div>
+    <div><dt>HTTP</dt><dd>HyperText Transfer Protocol</dd></div>
+    <div><dt>ID</dt><dd>Identification</dd></div>
+    <div><dt>JSON</dt><dd>JavaScript Object Notation</dd></div>
+    <div><dt>LMS</dt><dd>Learning Management System</dd></div>
+    <div><dt>REST</dt><dd>Representational State Transfer</dd></div>
+    <div><dt>SIA1</dt><dd>Systems Integration and Architecture 1</dd></div>
+    <div><dt>SOAP</dt><dd>Simple Object Access Protocol</dd></div>
+    <div><dt>URL</dt><dd>Uniform Resource Locator</dd></div>
+    <div><dt>XML</dt><dd>Extensible Markup Language</dd></div>
+   </dl>
+  </article>
+ </div>
+</section>
+
+</main>
+
+<footer class="top"><div class="wrap"><p>Sources: your Systems Integration and Architecture 1 (INTE 301) slides for Lesson 4, System Interoperability and Application Programming Interface (API) Integration; Lesson 5, Scalability and Flexibility in System Design; and Lesson 6, Testing and Maintaining Integrated Systems. The slides list the response codes 200, 404 and 500 without their meanings, so the reviewer adds the standard HyperText Transfer Protocol (HTTP) meanings.</p></div></footer>
+
+<script type="text/plain" id="qbank">
+## interop
+? What is system interoperability?
++ The capacity of systems from different technologies or vendors to communicate, exchange data and work together
+- A system's ability to keep working smoothly when many more users arrive at the same time
+- Testing each function of a system on its own first, to catch errors early before the parts are joined together
+- Dividing one system into smaller modules that each have one job and depend little on each other
+= Interoperability is about different systems working together. The other choices describe scalability, unit testing and modular design.
+
+? According to the lesson, what does true interoperability mean?
++ The systems can interpret, understand and use the data meaningfully, not just send it
+- The systems can send data to each other, even if the receiver can't read it
+- All the systems come from the same vendor
+- All the systems run on the same server
+= Sending data is not enough: the receiving system must understand and use it. Interoperability is exactly about systems from different vendors and technologies.
+
+? Which of these is NOT one of the challenges interoperability addresses?
++ Too many users at the same time
+- Data fragmentation
+- Inconsistent file formats
+- Incompatible software platforms
+= The lesson lists four challenges: data fragmentation, inconsistent file formats, redundant processes and incompatible software platforms. Heavy traffic is a scalability problem from Lesson 5.
+
+? Which list gives the four challenges that interoperability addresses?
++ Data fragmentation, inconsistent file formats, redundant processes, incompatible software platforms
+- Data fragmentation, slow servers, weak passwords, incompatible software and hardware platforms
+- Inconsistent file formats, redundant processes, high costs, server crashes
+- Redundant processes, heavy traffic, lost data, untested software platforms
+= Learn the four: fragmented data, inconsistent formats, redundant processes and incompatible platforms.
+
+? In the lesson's school example, what happens when the enrollment, accounting and grading systems do NOT communicate?
++ Staff type your information again and again, which is slow, messy and prone to errors
+- Each system automatically copies your data from the other two systems
+- Students have to pay their fees twice because the two offices' records never match
+- The grading system shuts down until the accounting office fixes it
+= Without interoperability, the same information is encoded by hand in every system.
+
+? In the school example, what changes once the systems are interoperable?
++ You encode your information once and all systems share it automatically
+- Every office keeps its own copy, typed by hand
+- The three systems are replaced by one program from one vendor
+- Accounting prints the data and brings it to the grading office
+= Interoperable systems share the data automatically, so everything becomes fast, clean and accurate.
+
+? In the school example, why does the accounting system need your enrollment information?
++ To calculate your fees
+- To store your grades
+- To print your ID
+- To schedule your classes
+= Enrollment has your name and subjects, accounting needs them to calculate your fees, and grading needs your details to store your grades.
+
+? Why do organizations need interoperability today, according to the lesson?
++ They rarely run on one system; they use ecosystems of platforms that must act as one
+- Most organizations now run everything on one single system from one vendor
+- It lets them stop using networks and the internet for their data
+- It removes the need to test their systems before they go live
+= Organizations use many platforms (HR, payroll, inventory, CRM, government compliance). Interoperability makes them behave like one unified environment.
+
+? Which of these is NOT in the lesson's example ecosystem of platforms?
++ Load balancer
+- Payroll system
+- Inventory system
+- Government compliance systems
+= The ecosystem: HR system, payroll system, inventory system, CRM and government compliance systems. A load balancer is a Lesson 5 tool that shares work among servers.
+
+? Interoperability makes an organization's many platforms behave like what?
++ One unified environment
+- Separate islands of data
+- One single server
+- Backup copies of each other
+= HR, payroll, inventory, CRM and compliance systems keep their own jobs but work together as one environment.
+
+? Inter-bank connections and AML data sharing are applications of interoperability in which field?
++ Banking and finance
+- Healthcare
+- Education
+- E-commerce
+= Government: eGov services and national ID systems. Healthcare: EMR/EHR exchanges. Banking and finance: inter-bank connections and AML data sharing. Education: enrolment, LMS and grading. E-commerce: marketplace, logistics and payment gateways.
+
+? Which application of interoperability belongs to education in the lesson's list?
++ Enrolment, LMS and grading systems syncing
+- National ID systems
+- Marketplace, logistics and payment gateways working together
+- Inter-bank connections
+= National ID systems are government, marketplace plus logistics plus payment gateways is e-commerce, and inter-bank connections are banking.
+
+? An online marketplace passes each order to a courier and each payment to a payment gateway. Which field of interoperability is this?
++ E-commerce
+- Government
+- Healthcare
+- Banking and finance
+= E-commerce links the marketplace, logistics and payment gateways.
+
+? Which field does the lesson pair with eGov services and national ID systems?
++ Government
+- Education
+- Healthcare
+- E-commerce
+= Government services and national ID systems must share data across agencies.
+
+? What does EHR stand for?
++ Electronic Health Record
+- Electronic Hospital Registry
+- Encoded Health Report
+- External Health Resource
+= EMR is Electronic Medical Record and EHR is Electronic Health Record. Healthcare systems exchange both.
+
+? What does AML stand for in "AML data sharing"?
++ Anti-Money Laundering
+- Automated Money Ledger
+- Account Management Layer
+- Asset Monitoring List
+= Banks share AML data to stop money laundering across institutions.
+
+? According to the lesson, interoperability is the foundation of what?
++ Digital transformation
+- Vertical scaling
+- Unit testing
+- Data fragmentation
+= Interoperability is the foundation of digital transformation. Data fragmentation is a problem it solves, not something it builds.
+
+## levels
+? What are the four levels of interoperability, in the lesson's order?
++ Technical, syntactic, semantic, organizational
+- Technical, semantic, syntactic, organizational
+- Physical, logical, semantic, business
+- Unit, integration, system, organizational
+= Technical (can they connect?), syntactic (same format?), semantic (same meaning?), organizational (do the people agree to share?).
+
+? Which level of interoperability is the baseline?
++ Technical
+- Syntactic
+- Semantic
+- Organizational
+= Before anything else, the systems must be able to connect, physically or through the internet.
+
+? Which question does technical interoperability answer?
++ Can the systems connect, physically or through the internet?
+- Do they use the same data format, such as JSON or XML?
+- Do they understand the meaning of the data the same way?
+- Do the people and organizations agree to share the data?
+= The other three questions belong to syntactic, semantic and organizational interoperability.
+
+? What does technical interoperability rely on?
++ Hardware, networks and communication protocols
+- Shared policies, workflows and procedures
+- A shared meaning for every data field
+- A shared data format such as XML
+= Policies are organizational, shared meaning is semantic and a shared format is syntactic.
+
+? Two systems agree to exchange all data as JSON. Which level of interoperability does this agreement cover?
++ Syntactic
+- Technical
+- Semantic
+- Organizational
+= Syntactic interoperability is agreement on the format or structure of the data, such as JSON or XML.
+
+? One system labels a field "Birthday" and the other system knows it means "date of birth". Which level is this?
++ Semantic
+- Syntactic
+- Technical
+- Organizational
+= Semantic interoperability means the data has the same meaning in both systems.
+
+? Two companies sign a contract so they can share customer information. Which level of interoperability is this?
++ Organizational
+- Technical
+- Semantic
+- Syntactic
+= Organizational interoperability aligns policies, workflows and procedures so that data exchange is allowed and supported.
+
+? "Like two phones using the same charger cable." Which level does this analogy describe?
++ Technical
+- Syntactic
+- Semantic
+- Organizational
+= A shared cable is a physical connection, the baseline that technical interoperability covers.
+
+? "Like both people speaking in sentences, not scattered words." Which level does this analogy describe?
++ Syntactic
+- Semantic
+- Technical
+- Organizational
+= Sentences are a shared structure. Syntactic interoperability is agreeing on the structure of the data.
+
+? Which level goes deeper than format and makes sure the meaning of the data stays consistent across systems?
++ Semantic
+- Syntactic
+- Technical
+- Organizational
+= Syntactic is about format; semantic goes deeper, to meaning.
+
+? A clinic's system sends patient records as XML, but the hospital's system only accepts JSON. Which level of interoperability is the problem?
++ Syntactic
+- Semantic
+- Technical
+- Organizational
+= They disagree on the format of the data, which is syntactic.
+
+? Two systems connect over the internet and both use XML, but one reads a status of 1 as "paid" and the other reads it as "enrolled". Which level is missing?
++ Semantic
+- Technical
+- Syntactic
+- Organizational
+= They connect (technical) and share a format (syntactic), but the data does not mean the same thing to both (semantic).
+
+? Two agencies' systems connect and understand each other's data, but one agency's policy does not allow sharing it yet. Which level is missing?
++ Organizational
+- Semantic
+- Syntactic
+- Technical
+= Organizational interoperability is about people and policies agreeing to share.
+
+? A branch's network line is down, so its system cannot reach the head office at all. Which level of interoperability fails?
++ Technical
+- Syntactic
+- Semantic
+- Organizational
+= With no connection, nothing else matters. Technical interoperability is the baseline.
+
+? Which level asks, "Do the people and companies agree to share data?"
++ Organizational
+- Semantic
+- Technical
+- Syntactic
+= Organizational interoperability aligns policies, workflows and procedures.
+
+? Which pair is matched correctly?
++ Syntactic: same format; semantic: same meaning
+- Syntactic: same meaning; semantic: same format
+- Technical: same meaning; organizational: same format
+- Semantic: same cable; technical: same contract
+= Syntax is structure (format); semantics is meaning. This is the most common mix-up.
+
+## api
+? What does API stand for?
++ Application Programming Interface
+- Application Process Integration
+- Automated Program Interaction
+- Advanced Protocol Interface
+= An API is a set of rules and protocols that define how one system interacts with another programmatically.
+
+? What is an API?
++ A set of rules and protocols that define how one system interacts with another programmatically
+- A device that spreads incoming users across several servers so that no single one gets overwhelmed
+- A test that checks the whole system before it is released to real users
+- A database that keeps a copy of every other system's data in one place
+= A load balancer spreads users across servers, and system testing checks the whole system.
+
+? The lesson calls APIs the _____ between systems.
++ Contracts
+- Walls
+- Servers
+- Copies
+= An API is a set of agreed rules that both sides follow, like a contract.
+
+? Which of these is NOT something an API specifies, according to the lesson?
++ The brand of computer the other system runs on
+- What data can be requested from it
+- The security requirements and the rate limits for each client
+- The operations that are available
+= An API specifies what data can be requested, the structure of requests, how the system responds, security requirements, rate limits and available operations.
+
+? An API allows each app at most 100 requests per minute. Which item that an API specifies is this?
++ Rate limits
+- Security requirements
+- Structure of requests
+- Available operations
+= A rate limit caps how many requests a client can send in a period of time.
+
+? In the restaurant analogy, who plays the API?
++ The waiter
+- The customer
+- The kitchen
+- The cook
+= You tell the waiter what you want and the waiter brings your order from the kitchen. The API carries the request to the other system and brings back the result.
+
+? In the restaurant analogy, what does the kitchen stand for?
++ The other system, which has the data or does the work
+- The API that carries your request back and forth
+- The system that makes the request, like you ordering
+- The network cable that connects the two systems
+= You (the requesting system) never enter the kitchen (the other system); the waiter (the API) goes for you.
+
+? According to the waiter analogy, what do you NOT need to know?
++ How the cooking works in the kitchen
+- What you want to order
+- How to tell the waiter what you want
+- That your order comes from the kitchen
+= The API hides how the other system works inside. You only need to know how to ask.
+
+? What is API integration?
++ Connecting two or more systems using APIs so they can share data and work together automatically
+- Adding more CPU power and memory to one server so it can serve more users
+- Writing one big program that replaces all the other systems, so no sharing is needed
+- Testing each function of a system on its own before the parts are connected
+= Examples: a website calling the PayPal API, a mobile app using the Google Maps API, an online store using a shipping company's API.
+
+? A mobile app shows your location using the Google Maps API. What is this an example of?
++ API integration
+- Vertical scaling
+- Unit testing
+- Load balancing
+= The app connects to Google's system through its API instead of building its own maps.
+
+? Which of these is one of the lesson's examples of API integration?
++ An online store using a shipping company's API to get tracking numbers
+- A technician installing more memory in the store's only server
+- A developer testing each function of the store's code separately
+- Two companies signing a contract so they can share customer data
+= The other two examples: a website calling the PayPal API to process payments, and a mobile app using the Google Maps API.
+
+? One system retrieves data from another. Which way of enabling integration is this?
++ Data exchange
+- Function invocation
+- Event notification
+- Load balancing
+= Data exchange retrieves data, function invocation triggers a process in another system, and event notification alerts another system when something happens.
+
+? A shop's system tells the payment system to start processing a payment. Which way of enabling integration is this?
++ Function invocation
+- Data exchange
+- Event notification
+- Rate limiting
+= Triggering a process in another system is function invocation.
+
+? A courier's system alerts the shop's system the moment a parcel is delivered. Which way of enabling integration is this?
++ Event notification
+- Function invocation
+- Data exchange
+- Horizontal scaling
+= One system alerts another when something happens.
+
+? Which three ways does API integration connect systems, according to the lesson?
++ Data exchange, function invocation and event notifications
+- Scaling up, scaling out and load balancing
+- Unit, integration and system testing
+- Technical, syntactic, semantic and organizational interoperability
+= Retrieve data, trigger a process, or send an alert when something happens.
+
+? Logging in to another app with your Facebook or Google account is possible because of what?
++ APIs
+- Vertical scaling
+- Data fragmentation
+- Unit testing
+= The lesson lists it with online stores sending orders to couriers, live weather apps and real-time balances in mobile banking: all of these happen because of APIs.
+
+? Which everyday example from the lesson happens because of APIs?
++ A mobile banking app showing your real-time balance
+- Staff typing your details again in every office
+- A technician adding memory to a single server
+- Tasting each dish before serving a meal
+= The other everyday examples: Facebook or Google login, online stores sending orders to LBC or J&T, and weather apps getting live updates.
+
+## patterns
+? In the request-response pattern, what happens?
++ System A sends a request and System B returns data
+- System B sends data to System A whenever an event occurs
+- A central gateway manages traffic between many systems
+- Small independent services talk to each other through APIs
+= The other choices are the webhook, middleware API gateway and microservices patterns.
+
+? In the webhook (event-driven) pattern, what happens?
++ System B sends data to System A when events occur
+- System A sends a request and waits for System B to return data
+- A central gateway manages all the traffic
+- One server is upgraded with more memory
+= In request-response, A asks first. In a webhook, B sends the data on its own when something happens.
+
+? A payment provider notifies a store's system the moment a payment succeeds, without the store asking. Which pattern is this?
++ Webhook / event-driven
+- Request-response
+- Middleware API gateway integration
+- Microservices integration
+= The provider (System B) sends data to the store (System A) because an event occurred.
+
+? A weather app asks a server for today's forecast and gets the data back. Which pattern is this?
++ Request-response
+- Webhook / event-driven
+- Middleware API gateway integration
+- Microservices integration
+= The app asks first and the server answers.
+
+? Which pattern uses a central gateway to manage traffic between multiple systems?
++ Middleware API gateway integration
+- Request-response
+- Webhook / event-driven
+- Microservices integration
+= All traffic passes through one central gateway that manages it.
+
+? In which pattern do small independent services communicate through APIs?
++ Microservices integration
+- Middleware API gateway integration
+- Request-response
+- Webhook / event-driven
+= Microservices break a system into small independent services that talk through APIs.
+
+? A company routes the API calls of all its systems through one central entry point that directs and controls them. Which pattern is this?
++ Middleware API gateway integration
+- Microservices integration
+- Webhook / event-driven
+- Request-response
+= The central entry point is the gateway.
+
+? An app is split into small separate services for accounts, orders and payments that call each other's APIs. Which pattern is this?
++ Microservices integration
+- Middleware API gateway integration
+- Request-response
+- Webhook / event-driven
+= Small, independent services that communicate through APIs.
+
+? What is the key difference between request-response and webhook?
++ Who starts it: in request-response System A asks; in a webhook System B sends data when an event occurs
+- Request-response uses XML only and webhooks use JSON only, so they suit different systems
+- Webhooks need a central gateway to manage traffic, while request-response connects directly
+- Request-response is used for testing systems, while webhooks are used for scaling them
+= Asking for data versus being told when something happens.
+
+? An online shop sends a confirmation email automatically, right after each purchase. Which benefit of API integration does this show?
++ Automation
+- Real-time data
+- Faster development
+- Scalability
+= Automation means actions happen instantly. The lesson's example is the email sent automatically after a purchase.
+
+? Developers use an existing payment service through its API instead of building their own from scratch. Which benefit is this?
++ Faster development
+- Automation
+- Real-time data
+- Scalability
+= Reusing existing services saves the time it takes to build everything yourself.
+
+? Every connected system shows the same stock count, updated at the same moment. Which benefit of API integration is this?
++ Real-time data
+- Automation
+- Faster development
+- Scalability
+= Real-time data means the systems stay updated at the same time.
+
+? In Lesson 4's list of benefits of API integration, which one is described as "easier to add new features without rewriting the entire system"?
++ Scalability
+- Automation
+- Real-time data
+- Faster development
+= Careful: Lesson 4 calls this scalability. Lesson 5 defines scalability as handling growth and puts adding features under flexibility.
+
+? Which four benefits does Lesson 4 give for why API integration matters?
++ Automation, real-time data, faster development, scalability
+- Automation, data fragmentation, redundancy, scalability
+- Security, rate limits, payloads, endpoints
+- Modularity, cohesion, coupling, portability
+= Instant actions, systems updated at the same time, reused services and easier growth.
+
+## methods
+? Which HTTP method retrieves data?
++ `GET`
+- `POST`
+- `PUT`
+- `DELETE`
+= `GET` retrieves, `POST` creates, `PUT` updates, `PATCH` makes a partial update and `DELETE` removes.
+
+? Which HTTP method creates new data?
++ `POST`
+- `GET`
+- `PATCH`
+- `DELETE`
+= `POST` sends new data to the server to be created.
+
+? Which HTTP method makes a partial update?
++ `PATCH`
+- `PUT`
+- `POST`
+- `GET`
+= `PUT` updates the data; `PATCH` changes only part of it.
+
+? Which HTTP method removes data?
++ `DELETE`
+- `PATCH`
+- `GET`
+- `POST`
+= `DELETE` removes the resource at the endpoint.
+
+? Which HTTP method updates data as a whole, as opposed to the partial update?
++ `PUT`
+- `PATCH`
+- `POST`
+- `GET`
+= `PUT` is the general update, usually sending the whole record; `PATCH` changes only some fields.
+
+? A student changes only the mobile number in their profile and leaves every other field as it is. Which method fits best?
++ `PATCH`
+- `PUT`
+- `POST`
+- `DELETE`
+= Changing one field is a partial update.
+
+? An app adds a new student account through an API. Which method fits?
++ `POST`
+- `GET`
+- `PUT`
+- `DELETE`
+= Adding something new is creating data.
+
+? An app shows a student's profile without changing anything. Which method fits?
++ `GET`
+- `POST`
+- `PATCH`
+- `PUT`
+= Reading data without changing it is retrieving.
+
+? What does `GET https://api.example.com/users/105` return in the lesson's example?
++ A JSON response containing the information of user 105
+- A new user account created with the ID number 105
+- A confirmation message that user 105 was deleted
+- An updated copy of every user record in the system
+= `GET` retrieves data. The response comes back as JSON.
+
+? In an API interaction, what is the endpoint?
++ The URL of the specific resource
+- The type of request, such as `GET`
+- The data sent to the server
+- The status number returned, such as 404
+= The endpoint is where the request goes; the method says what to do there.
+
+? According to the lesson, where do authentication keys go in an API request?
++ Headers
+- Endpoint
+- Response body
+- Response code
+= Headers carry metadata, such as authentication keys.
+
+? What is the body (payload) of a request?
++ The data sent to the server
+- The URL of the resource
+- Metadata such as authentication keys
+- The status code that comes back
+= The body or payload carries the data, for example the details of a new user sent with `POST`.
+
+? What is the response body?
++ The data returned by the server
+- The data sent to the server
+- The status number, such as 200
+- The URL that was called
+= The payload goes to the server; the response body comes back from it.
+
+? 200, 404 and 500 are examples of which API component?
++ Response code
+- Response body
+- Request method
+- Endpoint
+= The response code is the status of the request.
+
+? What does a 404 response code mean?
++ The resource was not found
+- The request succeeded
+- The server ran into an error
+- The data was deleted
+= 200 means success, 404 means not found and 500 means a server error. The slides list only the numbers; these are the standard meanings.
+
+? What does a 500 response code mean?
++ Something went wrong on the server
+- The request succeeded normally
+- The resource could not be found
+- The request is missing a header
+= 500 is a server error. 200 is success and 404 is not found.
+
+? In `GET https://api.example.com/users/105`, which part is the endpoint?
++ `https://api.example.com/users/105`
+- `GET`
+- The JSON that comes back
+- The authentication key
+= `GET` is the method; the URL is the endpoint; the JSON that comes back is the response body.
+
+? Which list gives the six parts of a typical API interaction in the lesson?
++ Endpoint, method, headers, body/payload, response code, response body
+- Endpoint, server, cable, protocol, contract, waiter
+- Request, response, webhook, API gateway, microservice, rate limit
+- `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, response
+= Where (endpoint), what kind (method), metadata (headers), data sent (payload), status (response code) and data returned (response body).
+
+? Which line matches all five HTTP methods to what they do?
++ `GET` retrieve, `POST` create, `PUT` update, `PATCH` partial update, `DELETE` remove
+- `GET` create, `POST` retrieve, `PUT` remove, `PATCH` update, `DELETE` partial update
+- `GET` retrieve, `POST` update, `PUT` create, `PATCH` remove, `DELETE` partial update
+- `GET` retrieve, `POST` create, `PUT` partial update, `PATCH` update, `DELETE` remove
+= Watch `PUT` versus `PATCH`: `PUT` is the general update, `PATCH` the partial one.
+
+## types
+? What does REST stand for?
++ Representational State Transfer
+- Remote Execution Service Technology
+- Reliable Encrypted Service Transfer
+- Request and Exchange Standard Transfer
+= REST is a lightweight, flexible, modern API style.
+
+? What does SOAP stand for?
++ Simple Object Access Protocol
+- Secure Online Application Protocol
+- Standard Object Architecture Process
+- Service-Oriented Access Platform
+= SOAP is an older but very secure protocol.
+
+? Which type of API uses XML only?
++ SOAP
+- REST
+- Both REST and SOAP
+- Neither of them
+= REST supports multiple formats, mostly JSON. SOAP uses XML only.
+
+? Which type of API supports multiple formats, mostly JSON?
++ REST
+- SOAP
+- Both REST and SOAP
+- Neither of them
+= SOAP is XML only.
+
+? "Like texting someone using simple, short messages." Which type of API is this?
++ REST
+- SOAP
+= REST is quick and light. SOAP is the formal letter.
+
+? "Like writing a formal letter with complete format, rules and requirements." Which type of API is this?
++ SOAP
+- REST
+= SOAP has strict rules and standards. REST is like texting.
+
+? Which type of API is older but very secure, and used mostly in enterprise and government systems?
++ SOAP
+- REST
+= REST is the modern, lightweight style used in web and mobile systems.
+
+? Which is a key characteristic of REST?
++ Easy to build and fast to respond
+- Uses XML only
+- Has strict rules and standards
+- Slower but more reliable
+= The other three describe SOAP.
+
+? Which is a key characteristic of SOAP?
++ Strict rules and standards
+- Supports multiple formats, mostly JSON
+- Lightweight and flexible
+- Widely used in mobile apps and cloud systems
+= The other three describe REST.
+
+? Bank-to-bank online funds transfer systems need strict validation and high security. Which type of API does the lesson say they often use?
++ SOAP
+- REST
+= SOAP is ideal for financial and mission-critical operations.
+
+? A mobile app sends `GET https://api.weather.com/location=Manila` and gets weather data back in JSON. Which type of API is the lesson's example?
++ REST
+- SOAP
+= REST uses common web methods such as `GET` and mostly returns JSON.
+
+? Which apps does the lesson say REST APIs power?
++ Facebook, Instagram and YouTube
+- Bank-to-bank funds transfer systems
+- Only government compliance systems
+- Only systems that use XML
+= Bank transfers are the lesson's SOAP example, and SOAP is the one that uses XML only.
+
+? Which systems does SOAP connect, according to the lesson?
++ Large, sensitive or mission-critical systems that need guaranteed reliability and strict security
+- Modern, web-based apps that need speed, flexibility and quick development more than anything else
+- Small personal websites and blogs that only need their pages to load quickly
+- Mobile apps that need to send short JSON messages as fast as possible
+= REST connects modern, web-based applications that need speed and flexibility.
+
+? Which systems does REST connect, according to the lesson?
++ Modern, web-based applications that need speed and flexibility
+- Mission-critical systems that need guaranteed reliability
+- Only government systems
+- Only systems that use XML
+= SOAP connects large, sensitive or mission-critical systems.
+
+? Which REST characteristic is in the lesson?
++ Uses common web methods: `GET`, `POST`, `PUT`, `DELETE`
+- Uses XML only
+- Ideal for financial or mission-critical operations
+- Slower but more reliable
+= The other three describe SOAP.
+
+? Compared with REST, which is true of SOAP, according to the lesson?
++ SOAP is slower but more reliable and secure
+- SOAP is faster, lighter and easier to build
+- SOAP supports more data formats, mostly JSON
+- SOAP is the newer and more modern of the two
+= REST: modern, lightweight, fast, mostly JSON. SOAP: older, XML only, strict, slower, more reliable and secure.
+
+? What do REST and SOAP have in common, according to the lesson?
++ Both act as bridges that help systems communicate, enabling interoperability
+- Both use XML only and follow the same strict rules and standards
+- Both are slow but very secure, so they suit only banks and government
+- Both are used only inside one organization, never between systems
+= They suit different needs, but both connect systems.
+
+? A team is building a mobile app that must be quick to build and fast to respond. Based on the lesson, which type of API fits better?
++ REST
+- SOAP
+= REST is lightweight, easy to build and fast. SOAP suits strict, mission-critical systems.
+
+## scale
+? According to Lesson 5, which is NOT a reason systems fail when user demand suddenly increases?
++ The systems use different data formats
+- Too many users access the system at the same time
+- Servers are not designed to handle heavy traffic
+- There was no proper testing before deployment
+= Different data formats are an interoperability problem from Lesson 4.
+
+? What can failure mean in real-world systems like online shopping, banking or government portals?
++ Lost money, loss of trust and poor user experience
+- Faster development, lower costs and fewer support calls
+- More users, more sales and a better reputation
+- Better security and stronger data privacy
+= That is why scalability, flexibility and testing are essential.
+
+? What is scalability?
++ A system's ability to handle growth, such as many more users
+- How easy it is to change or improve a system later on
+- The ability of different systems to exchange and use data
+- Testing the whole system as one before it is released
+= Scalability means the system can grow. Flexibility means it is easy to change.
+
+? What is flexibility in system design?
++ How easy it is to change or improve the system without breaking the whole thing
+- A system's ability to serve 10,000 users at once without slowing down
+- Adding more servers so that they share the workload between them
+- The ability of a system to send data in more than one format
+= A flexible system lets developers add features, update parts or fix problems without breaking everything.
+
+? A website works for 100 users but crashes when 10,000 use it at the same time. Which quality is it lacking?
++ Scalability
+- Flexibility
+- Interoperability
+- Cohesion
+= Handling more users is scalability.
+
+? What is vertical scaling (scaling up)?
++ Improving a single server by adding more CPU, memory or storage
+- Adding more servers so they can share the workload
+- Splitting the system into modules with specific jobs
+- Running each function of the system on a server in a different place
+= Scaling up makes one server stronger. Scaling out adds servers.
+
+? What is horizontal scaling (scaling out)?
++ Adding more servers to share the workload
+- Adding more memory to one server
+- Rewriting the system in a new language
+- Testing each server on its own
+= Scaling out adds servers. Scaling up makes one server stronger.
+
+? Before enrollment week, a school adds more memory and a faster processor to its only server. Which type of scaling is this?
++ Vertical scaling (scaling up)
+- Horizontal scaling (scaling out)
+- Load balancing
+- Distributed architecture
+= Improving one server is scaling up.
+
+? An online store adds three more servers to share the work during a big sale. Which type of scaling is this?
++ Horizontal scaling (scaling out)
+- Vertical scaling (scaling up)
+= Adding servers is scaling out.
+
+? Which type of scaling is easier but has limits?
++ Vertical scaling
+- Horizontal scaling
+= One server can only be made so strong. Horizontal scaling is more flexible and common in modern systems.
+
+? Which type of scaling is more flexible and commonly used in modern systems?
++ Horizontal scaling
+- Vertical scaling
+= Vertical scaling is easier but has limits.
+
+? "Opening more counters in a store when there are many customers" is the lesson's real-life example of what?
++ Scalability
+- Flexibility
+- Semantic interoperability
+- Unit testing
+= More counters serve more customers, just as a scalable system handles more users.
+
+? "A building with removable walls" is the lesson's picture of what?
++ Flexibility
+- Scalability
+- Load balancing
+- System testing
+= You can change the building without demolishing it, just as a flexible system can change without breaking.
+
+? Which of these is one of the lesson's examples of flexibility?
++ Integrating third-party services
+- Adding more CPU power to a server
+- Serving 10,000 users at once
+- Sharing traffic across servers
+= Flexibility examples: adding new features, integrating third-party services, and changing business rules or workflows.
+
+? A school changes its grading rules, and the system is updated without breaking any other part. Which quality does this show?
++ Flexibility
+- Scalability
+- Horizontal scaling
+- Technical interoperability
+= Changing business rules or workflows is one of the lesson's examples of flexibility.
+
+? How are flexible systems usually built, according to the lesson?
++ In parts, each with a specific role, that do not depend too much on each other
+- As one large block of code in which every part depends heavily on every other part
+- On a single powerful server that is upgraded whenever needed
+- With one data format, XML only, for every part of the system
+= This is the idea behind modular design and loose coupling.
+
+## principles
+? What is modular design?
++ Dividing a system into smaller parts (modules), each with a specific job
+- Making one server stronger by adding more memory, storage and processing power
+- Running the parts of a system on servers around the world
+- Testing modules together to check the data flow between them
+= The other choices describe vertical scaling, distributed architecture and integration testing.
+
+? What does loose coupling mean?
++ Modules are independent, so a change in one does not heavily affect the others
+- Each module is focused on one task and does nothing else
+- Modules share as much code and data as possible with each other
+- All modules run on the same server so they can call each other quickly
+= Loose coupling is about independence between modules. High cohesion is about each module staying focused on one task.
+
+? What does high cohesion mean?
++ Each module stays focused on one task
+- Modules depend heavily on each other
+- The system can handle more users
+- Modules are spread across many countries
+= Cohesion is about what is inside one module; coupling is about the links between modules.
+
+? Which combination does the lesson recommend?
++ Loose coupling and high cohesion
+- Tight coupling and high cohesion
+- Loose coupling and low cohesion
+- Tight coupling and low cohesion
+= Independent modules, each focused on one task.
+
+? Changing the payment module forces changes in the login, cart and report modules. Which principle is being broken?
++ Loose coupling
+- High cohesion
+- Horizontal scaling
+- Semantic interoperability
+= The modules are tightly coupled: a change in one heavily affects the others.
+
+? One module handles logins, sends emails, prints reports and computes grades. Which principle does it break?
++ High cohesion
+- Loose coupling
+- Vertical scaling
+- Request-response
+= A cohesive module focuses on one task.
+
+? What role do APIs play in the lesson's design principles?
++ They let systems or components communicate clearly
+- They add memory and storage to a single server
+- They spread incoming traffic between several servers
+- They test each function of the system on its own
+= Clear communication through APIs lets the parts stay independent.
+
+? What do microservices do, according to the lesson?
++ Break a system into small, independent services
+- Combine many systems into one large program
+- Make one server stronger
+- Keep all of a system's data in one place
+= The same idea appears in Lesson 4 as the microservices integration pattern.
+
+? What is cloud-ready and platform-independent design?
++ Systems built to run on cloud environments and across different platforms, so scaling and deployment are easier
+- Systems built to run on one brand of computer only, so every machine in the company must be the same model
+- Systems that keep all of their data on a single local server, away from the internet
+- Systems that are tested only after they are moved to the cloud, not during development
+= A system that isn't tied to one machine or platform is easier to scale and deploy.
+
+? Which list gives the lesson's key design principles?
++ Modular design; loose coupling and high cohesion; APIs and microservices; cloud-ready and platform-independent design
+- Modular design; tight coupling and low cohesion; one central database; single-server design
+- Vertical and horizontal scaling; load balancing; distributed architecture; webhooks and request-response patterns
+- Unit testing; integration testing; system testing; maintenance after every release
+= These principles make a system both scalable and flexible.
+
+? Why do these design principles help a system grow and change?
++ Independent, focused parts can be changed or scaled without breaking the whole system
+- They make every part depend on one central module that controls everything
+- They remove the need for a network between the parts of the system
+- They keep the whole system on one powerful server that is easy to upgrade
+= Changes in one part do not heavily affect the others.
+
+## lb
+? What is load balancing?
++ Distributing work across multiple servers so no single server gets overwhelmed
+- Adding more memory and storage to one server so it can do more work
+- Running different functions of the system on separate servers in different places
+- Testing how much traffic a server can take before it slows down
+= The key point: the goal is to share the workload.
+
+? What is the goal of load balancing, according to the lesson's key point?
++ To share the workload
+- To avoid having a single point of failure
+- To use the same data format everywhere
+- To catch errors early
+= Avoiding a single point of failure is the key point of distributed architecture.
+
+? What is the goal of distributed architecture, according to the lesson's key point?
++ To avoid having a single point of failure
+- To share the workload of one server
+- To make every server identical to all the others
+- To store all the data in one place
+= Sharing the workload is the key point of load balancing.
+
+? In a load-balanced system, what happens right after users send their requests?
++ The load balancer receives all the requests first
+- Each user picks a server on their own
+- The requests go straight to the busiest server
+- The servers are tested one by one
+= Then it forwards each request to an available server, and redirects traffic if a server is busy or down.
+
+? In a load-balanced system, what happens if one server is busy or down?
++ Traffic is redirected to the other servers
+- The whole system shuts down
+- Users wait until that server is fixed
+- The load balancer switches itself off
+= This is why load balancing makes a system more reliable as well as faster.
+
+? Which order matches how load balancing works?
++ Users send requests → the load balancer receives them → it forwards each to an available server → reroutes if one is down
+- The load balancer sends requests → users receive them → the servers shut down → all traffic stops
+- Servers send requests → users forward them → the load balancer stores them → traffic is copied
+- Users send requests → every server receives all of them → the fastest one answers → the other servers simply ignore them
+= Users, then the load balancer, then an available server, with a fallback when one fails.
+
+? What is distributed architecture?
++ Different parts of the system run on different computers or servers, possibly in different places
+- All parts of the system run on one strong server that was upgraded with more memory
+- One device receives all of the requests first and forwards each one to whichever server is available
+- A system divided into modules that all run together on the same computer
+= One device forwarding requests to available servers is a load balancer.
+
+? An online store runs user accounts on one server, payments on another and data storage on a third, linked by a network. Which concept is this?
++ Distributed architecture
+- Vertical scaling
+- Load balancing
+- Unit testing
+= Different servers handle different functions. In load balancing, the servers share the same work.
+
+? Three identical servers run the same website, and a device sends each new visitor to whichever server is free. Which concept is this?
++ Load balancing
+- Distributed architecture
+- Vertical scaling
+- Semantic interoperability
+= The device is a load balancer sharing the same work among servers.
+
+? Which benefits does distributed architecture bring, according to the lesson?
++ Better performance, reliability and scalability
+- Lower security and slower responses
+- One central part that the whole system depends on
+- No need for a network
+= And if one part goes down, the rest can keep working.
+
+? In a distributed system, what happens if the payment server goes down?
++ The rest of the system can keep working
+- The entire system shuts down
+- All the data is lost
+- The load balancer becomes the payment server
+= The failure of one part doesn't shut down the entire system.
+
+? How do the parts of a distributed system work together?
++ They communicate with each other over a network
+- They share one processor
+- They are copied onto one server every night
+- They never communicate
+= Different servers handle different functions and talk over a network.
+
+? Which summary matches Lesson 5?
++ Load balancing = sharing work among servers; distributed systems = many computers working together
+- Load balancing = many computers around the world; distributed systems = one server sharing work
+- Load balancing = adding memory; distributed systems = adding features
+- Load balancing = testing connections; distributed systems = testing everything
+= From the lesson's summary slide.
+
+## testing
+? Why must a system be tested once it is built, according to Lesson 6?
++ To identify problems before users experience them
+- To make the whole system run on one strong server
+- To add the new features that users asked for
+- To change its data into one shared format
+= Testing and maintenance make sure the system works correctly.
+
+? What are the three levels of testing in Lesson 6, in order?
++ Unit, integration, system
+- System, integration, unit
+- Integration, unit, system
+- Unit, system, integration
+= Small parts first, then the connections, then everything.
+
+? Which is the first level of testing?
++ Unit testing
+- Integration testing
+- System testing
+= Unit testing checks individual parts before they are joined.
+
+? What does unit testing focus on?
++ Individual parts, such as a single function or feature, each tested on its own
+- How the parts work together and pass data when they are connected
+- The entire system as a whole, in real-world situations with users
+- How many users the system can handle at the same time before slowing
+= Unit testing makes errors easier to find and fix early.
+
+? "Before serving a full meal, you taste the soup, rice and dish separately." Which level of testing is this?
++ Unit testing
+- Integration testing
+- System testing
+= Each part is checked on its own.
+
+? Who usually does unit testing, according to the lesson?
++ Developers
+- End users after the release
+- Managers only
+- Customers on launch day
+= Developers test the functions and components they write.
+
+? What is the purpose of unit testing, according to the lesson?
++ To catch errors early, when they are easier and cheaper to fix
+- To prove that the whole system meets all of its requirements before release
+- To check performance and usability with real users
+- To replace integration testing and system testing
+= Problems found in one small part cost less to fix than problems found later.
+
+? What does integration testing check?
++ Whether parts work properly when connected, including data flow and communication between them
+- Each function or feature on its own, before any parts are joined together
+- The whole system in real-world use, including its performance, security and usability
+- Whether a server can be upgraded with more memory when traffic grows
+= Parts that work fine alone can still fail when they interact.
+
+? "Your charger works and your phone works, but plugged together the phone doesn't charge." What kind of problem is this?
++ An integration problem
+- A unit problem
+- A scalability problem
+- A flexibility problem
+= Each part works alone; the problem appears only when they are connected.
+
+? The login module and the grades module each pass their own tests, but grades don't appear after logging in because the student ID is passed the wrong way. Which level of testing focuses on this kind of problem?
++ Integration testing
+- Unit testing
+- System testing
+= Integration testing checks data flow and communication between modules.
+
+? Which level of testing checks the communication between modules?
++ Integration testing
+- Unit testing
+- System testing
+= Unit tests check parts alone; system tests check everything together in real-world use.
+
+? What does system testing test?
++ The entire system as a whole, in real-world situations
+- One function or feature at a time, on its own
+- Only the connection and data flow between two modules
+- Only the server hardware, before any software is installed
+= It checks whether the system meets its requirements and is ready for actual users.
+
+? Which kinds of tests does system testing include, according to the lesson?
++ Performance, security and usability
+- Only the unit tests written by developers
+- Only the data flow between two modules
+- Only tests of the network cable
+= These make sure the system is ready for actual users.
+
+? "You test the entire car by driving it: engine, brakes, lights and steering together." Which level of testing is this?
++ System testing
+- Integration testing
+- Unit testing
+= Everything is tested together, in real use.
+
+? Before launch, a team checks that the whole enrollment system meets its requirements, stays fast with many users, is secure and is easy to use. Which level of testing is this?
++ System testing
+- Integration testing
+- Unit testing
+= Performance, security and usability across the whole system.
+
+? What is the purpose of system testing?
++ To make sure the system is ready for users and behaves as expected
+- To catch errors in one function early, while it is still cheap
+- To check only the data flow and connection between two modules
+- To add more servers before the number of users grows
+= The other choices describe unit testing, integration testing and horizontal scaling.
+
+? Which is NOT one of the lesson's reasons why testing and maintenance matter?
++ They let a team skip the design stage
+- They prevent system crashes and failures
+- They ensure security and reliability
+- They improve user trust and satisfaction
+= The four reasons: prevent crashes and failures, ensure security and reliability, help systems handle growth and updates, and improve user trust and satisfaction.
+
+? Which statement about testing is in the lesson?
++ Without proper testing, even a scalable system can fail
+- A scalable system never needs testing
+- Testing is needed only for small systems with few users
+- Testing starts only after users report problems
+= Testing keeps everything working as the system grows and changes.
+
+? In the lesson's summary, what do unit, integration and system testing each test?
++ Small parts; connections; everything
+- Everything; small parts; connections
+- Connections; everything; small parts
+- Small parts; everything; connections
+= Unit = test small parts, integration = test connections, system = test everything.
+</script>
+
+<script type="text/plain" id="fbank">
+## interop
+System interoperability :: The capacity of multiple systems, built with different technologies, data structures or vendors, to communicate, exchange data and perform coordinated functions.
+True interoperability means… :: Not just sending data: the systems can interpret, understand and use it meaningfully.
+4 challenges interoperability addresses :: Data fragmentation, inconsistent file formats, redundant processes, incompatible software platforms.
+School example: systems that don't communicate :: Staff type your info again and again in enrollment, accounting and grading: slow, messy and prone to errors.
+School example: interoperable systems :: You encode your info once and all systems share it automatically: fast, clean and accurate.
+An organization's ecosystem of platforms (the lesson's list) :: HR system, payroll system, inventory system, CRM, government compliance systems.
+Interoperability makes many systems behave like… :: One unified environment.
+Government applications :: eGov services, national ID systems.
+Healthcare applications :: EMR/EHR exchanges.
+Banking and finance applications :: Inter-bank connections, AML data sharing.
+Education applications :: Enrolment, LMS and grading systems syncing.
+E-commerce applications :: Marketplace + logistics + payment gateways.
+Interoperability is the foundation of… :: Digital transformation.
+
+## levels
+4 levels of interoperability, in order :: Technical → syntactic → semantic → organizational.
+Technical interoperability :: Can the systems connect, physically or through the internet? Hardware, networks and communication protocols. The baseline.
+Technical interoperability: analogy :: Two phones using the same charger cable.
+Syntactic interoperability :: Do they use the same format? The systems agree on the format or structure of the data, e.g. JSON or XML.
+Syntactic interoperability: analogy :: Both people speaking in sentences, not scattered words.
+Semantic interoperability :: Do they understand the meaning of the data the same way? The meaning stays consistent across systems.
+Semantic interoperability: example :: One system says "Birthday"; the other knows it means "date of birth".
+Organizational interoperability :: Do the people and companies agree to share data? Policies, workflows and procedures align to support data exchange.
+Organizational interoperability: analogy :: Two companies signing a contract so they can share customer information.
+Syntactic vs semantic :: Syntactic = same format (structure). Semantic = same meaning.
+
+## api
+API :: Application Programming Interface: a set of rules and protocols that define how one system interacts with another system programmatically.
+APIs are the ___ between systems :: Contracts.
+6 things an API specifies :: What data can be requested, the structure of requests, how the system responds, security requirements, rate limits, available operations.
+Waiter analogy: who is who? :: Waiter = the API. Kitchen = the other system. You = the system making the request. You never need to know how the cooking works.
+API integration :: Connecting two or more systems using APIs so they can share data and work together automatically.
+3 examples of API integration :: A website calling the PayPal API (payments), a mobile app using the Google Maps API (location), an online store using a shipping company's API (tracking numbers).
+Data exchange :: One system retrieves data from another.
+Function invocation :: One system triggers a process in another.
+Event notifications :: One system alerts another when something happens.
+Everyday API examples :: Facebook or Google login, online stores sending orders to LBC or J&T, weather apps' live updates, mobile banking's real-time balance.
+
+## patterns
+Request-response :: System A sends a request; System B returns data.
+Webhook / event-driven :: System B sends data to System A when events occur.
+Middleware API gateway integration :: A central gateway manages traffic between multiple systems.
+Microservices integration :: Small independent services communicate via APIs.
+Request-response vs webhook :: Who starts it: in request-response, A asks; in a webhook, B sends data when an event occurs.
+Automation :: A benefit of API integration: actions happen instantly, e.g. an email sent automatically after a purchase.
+Real-time data :: A benefit of API integration: systems stay updated at the same time.
+Faster development :: A benefit of API integration: developers reuse existing services instead of building everything from scratch.
+Scalability, as a Lesson 4 benefit :: Easier to add new features without rewriting the entire system.
+
+## methods
+`GET` :: Retrieve data.
+`POST` :: Create data.
+`PUT` :: Update data.
+`PATCH` :: Partial update.
+`DELETE` :: Remove data.
+`GET https://api.example.com/users/105` :: Returns a JSON response containing the information of user 105.
+Endpoint :: The URL of the specific resource.
+Method :: The type of request: `GET`, `POST`, `PUT`, `PATCH` or `DELETE`.
+Headers :: Metadata, e.g. authentication keys.
+Body / payload :: The data sent to the server.
+Response code :: The status of the request, e.g. 200, 404, 500.
+Response body :: The data returned.
+200, 404, 500 :: 200 = success. 404 = not found. 500 = server error.
+
+## types
+REST :: Representational State Transfer: a lightweight, flexible, modern API style used in web and mobile systems.
+SOAP :: Simple Object Access Protocol: an older but very secure protocol used mostly in enterprise and government systems.
+REST is like… :: Texting someone with simple, short messages.
+SOAP is like… :: Writing a formal letter with complete format, rules and requirements.
+REST: key characteristics :: Uses common web methods (`GET`, `POST`, `PUT`, `DELETE`); supports multiple formats, mostly JSON; easy to build and fast to respond; used in websites, mobile apps and cloud systems.
+SOAP: key characteristics :: XML only; strict rules and standards; slower but more reliable and secure; ideal for financial or mission-critical operations.
+REST example :: A mobile app requests `GET https://api.weather.com/location=Manila` and gets weather data in JSON.
+SOAP example :: Bank-to-bank online funds transfers, because of strict validation and high security.
+REST connects… :: Modern, web-based applications that need speed and flexibility.
+SOAP connects… :: Large, sensitive or mission-critical systems that need guaranteed reliability and strict security.
+Apps powered by REST APIs :: Facebook, Instagram, YouTube and more.
+What REST and SOAP have in common :: Both are bridges that help systems communicate, enabling interoperability.
+
+## scale
+Why systems fail when demand suddenly increases :: Too many users at the same time; servers not designed for heavy traffic; no proper testing before deployment.
+What failure can cost :: Lost money, loss of trust and poor user experience.
+Scalability :: A system's ability to handle growth, e.g. going from 100 to 10,000 users at once without major problems.
+Scalability: real-life example :: Opening more counters in a store when there are many customers.
+Vertical scaling (scaling up) :: Improve a single server with more CPU, memory or storage. Easier, but has limits.
+Horizontal scaling (scaling out) :: Add more servers to share the workload. More flexible and common in modern systems.
+Flexibility :: How easy it is to change or improve the system without breaking the entire system.
+Flexibility: analogy :: A building with removable walls.
+3 examples of flexibility :: Adding new features; integrating third-party services; changing business rules or workflows.
+Scalability vs flexibility :: Scalability = the system can grow. Flexibility = the system is easy to change.
+
+## principles
+Modular design :: The system is divided into smaller parts (modules), and each part has a specific job.
+Loose coupling :: Modules are independent: changes in one part do not heavily affect the others.
+High cohesion :: Each module is focused on one task.
+APIs, as a design principle :: They let systems or components communicate clearly.
+Microservices :: They break a system into small, independent services.
+Cloud-ready and platform-independent design :: Systems run on cloud environments and across different platforms, so scaling and deployment are easier.
+4 key design principles :: Modular design; loose coupling and high cohesion; APIs and microservices; cloud-ready and platform-independent design.
+
+## lb
+Load balancing :: Distributing work across multiple servers so no single server gets overwhelmed.
+Load balancing: key point :: The goal is to share the workload.
+How load balancing works, in 4 steps :: Users send requests → the load balancer receives them first → it forwards each to an available server → if one is busy or down, traffic is redirected to the others.
+Distributed architecture :: Different parts of the system run on different computers or servers, possibly in different places around the world.
+Distributed architecture: key point :: The goal is to avoid having a single point of failure.
+How distributed architecture works :: Different servers handle different functions (users, payments, data storage) and communicate over a network; the failure of one part doesn't shut down the whole system.
+Distributed architecture improves… :: Performance, reliability and scalability.
+Load balancing vs distributed architecture :: Load balancing: several servers share the same work. Distributed: different functions run on different servers.
+
+## testing
+Why test a system? :: To identify problems before users experience them.
+3 levels of testing :: Unit → integration → system.
+Unit testing :: The first level: individual parts, such as a single function or feature, tested on their own. Usually done by developers.
+Unit testing: analogy :: Tasting the soup, rice and dish separately before serving the full meal.
+Unit testing: purpose :: Catch errors early, when they are easier and cheaper to fix.
+Integration testing :: Parts tested together to see if they work when connected: communication between modules, data flow and connections.
+Integration testing: analogy :: The charger works and the phone works, but plugged together the phone doesn't charge.
+System testing :: The entire system tested as a whole: does it meet its requirements and work in real-world situations? Includes performance, security and usability tests.
+System testing: analogy :: Testing the whole car by driving it: engine, brakes, lights and steering together.
+System testing: purpose :: Make sure the system is ready for users and behaves as expected.
+Why testing and maintenance matter :: They prevent crashes and failures, ensure security and reliability, help systems handle growth and updates, and improve user trust and satisfaction.
+Without proper testing, even a ___ system can fail :: Scalable.
+Lessons 5 and 6 in one line each :: Scalability = can grow. Flexibility = easy to change. Load balancing = sharing work among servers. Distributed systems = many computers working together. Unit = test small parts. Integration = test connections. System = test everything.
+</script>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const ACR = {"AML": "Anti-Money Laundering", "API": "Application Programming Interface", "CPU": "Central Processing Unit", "CRM": "Customer Relationship Management", "eGov": "Electronic government", "EHR": "Electronic Health Record", "EMR": "Electronic Medical Record", "HR": "Human Resources", "HTTP": "HyperText Transfer Protocol", "ID": "Identification", "JSON": "JavaScript Object Notation", "LMS": "Learning Management System", "REST": "Representational State Transfer", "SIA1": "Systems Integration and Architecture 1", "SOAP": "Simple Object Access Protocol", "URL": "Uniform Resource Locator", "XML": "Extensible Markup Language"};
+const ACRP = {"APIs": "API", "URLs": "URL", "IDs": "ID"};
+const ACRX = new RegExp('(^|[^\\w&.-])(' + Object.keys(ACR).concat(Object.keys(ACRP)).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\w&]|[-.]\\w)', 'g');
+const STOPW = new Set(['and', 'the', 'for', 'have']);
+const wordsOf = t => t.toLowerCase().match(/[a-z0-9']+/g) || [];
+function gloss(...parts) {
+  const txt = parts.join('\n').replace(/`[^`]*`/g, ' ');
+  const have = new Set(wordsOf(txt)), seen = new Set(), out = [];
+  for (const m of txt.matchAll(ACRX)) {
+    const k = ACRP[m[2]] || m[2];
+    if (seen.has(k)) continue;
+    seen.add(k);
+    if (wordsOf(ACR[k]).filter(w => w.length > 1 && !STOPW.has(w)).every(w => have.has(w))) continue;
+    out.push(`<div><dt>${esc(k)}</dt><dd>${esc(ACR[k])}</dd></div>`);
+  }
+  return out.length ? `<dl class="acr" aria-label="Acronyms">${out.join('')}</dl>` : '';
+}
+const hsh = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TOP = {interop: 'Interoperability', levels: 'Four levels', api: 'APIs & integration', patterns: 'Patterns & benefits', methods: 'Methods & components', types: 'REST vs SOAP', scale: 'Scalability & flexibility', principles: 'Design principles', lb: 'Load balancing & distributed', testing: 'Testing & maintenance'};
+const LES = {l4: ['interop', 'levels', 'api', 'patterns', 'methods', 'types'], l5: ['scale', 'principles', 'lb'], l6: ['testing']};
+const LNAME = {l4: 'Lesson 4', l5: 'Lesson 5', l6: 'Lesson 6'};
+const LOF = {};
+for (const l in LES) for (const t of LES[l]) LOF[t] = l;
+const VIEWS = ['quiz', 'cards', 'notes'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const Q = [], F = [];
+let topic = '', cur = null;
+for (const raw of $('#qbank').textContent.split(/\r?\n/)) {
+  const l = raw.replace(/\s+$/, '').replaceAll('<\\/', '</');
+  if (!l.trim()) { cur = null; continue; }
+  if (l.startsWith('## ')) { topic = l.slice(3).trim(); cur = null; continue; }
+  const k = l.slice(0, 2), r = l.slice(2);
+  if (k === '? ') { cur = {t: topic, q: r, code: [], c: [], a: 0, e: ''}; Q.push(cur); continue; }
+  if (!cur) continue;
+  if (k === '| ' || l === '|') cur.code.push(l === '|' ? '' : r);
+  else if (k === '+ ') { cur.a = cur.c.length; cur.c.push(r); }
+  else if (k === '- ') cur.c.push(r);
+  else if (k === '= ') cur.e += (cur.e ? ' ' : '') + r;
+}
+for (const q of Q) q.id = q.t + '-' + hsh(q.q + '|' + q.code.join('\n'));
+topic = '';
+for (const raw of $('#fbank').textContent.split(/\r?\n/)) {
+  const l = raw.trim().replaceAll('<\\/', '</');
+  if (!l) continue;
+  if (l.startsWith('## ')) { topic = l.slice(3).trim(); continue; }
+  const k = l.indexOf(' :: ');
+  if (k > 0) F.push({t: topic, f: l.slice(0, k), b: l.slice(k + 4), id: 'f-' + topic + '-' + hsh(l.slice(0, k))});
+}
+const QI = {}, FI = {};
+for (const q of Q) QI[q.id] = q;
+for (const c of F) FI[c.id] = c;
+
+const KEY = 'sia1-v1';
+const P = {hist: {}, known: {}, topic: 'all', size: 20};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s === 'object') Object.assign(P, s); } catch (e) {}
+if (!P.hist || typeof P.hist !== 'object') P.hist = {};
+if (!P.known || typeof P.known !== 'object') P.known = {};
+const okT = t => t === 'all' || has(LES, t) || has(TOP, t);
+if (!okT(P.topic)) P.topic = 'all';
+P.size = [0, 10, 20].includes(+P.size) ? +P.size : 20;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+const S = {topic: P.topic, mode: 'all', order: [], idx: 0, picks: {}, perms: {}, deck: [], flip: false, undo: []};
+const inSel = (x, t) => t === 'all' || x.t === t || LOF[x.t] === t;
+const inT = x => inSel(x, S.topic);
+const nameOf = t => t === 'all' ? 'All lessons' : has(LNAME, t) ? LNAME[t] : TOP[t];
+
+function chips() {
+  for (const [el, arr] of [[$('#qchips'), Q], [$('#cchips'), F]]) {
+    const b = t => `<button type="button" data-t="${t}" aria-pressed="false">${esc(nameOf(t))}<small>${arr.filter(x => inSel(x, t)).length}</small></button>`;
+    el.innerHTML = `<div class="crow">${['all', ...Object.keys(LES)].map(b).join('')}</div><div class="crow">${Object.keys(TOP).map(b).join('')}</div>`;
+  }
+  pressed();
+}
+
+function pressed() {
+  for (const b of $$('.chips [data-t]')) b.setAttribute('aria-pressed', String(b.dataset.t === S.topic));
+  for (const b of $$('.chips [aria-pressed=true]')) {
+    const row = b.parentElement, br = b.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    if (br.width && (br.left < rr.left || br.right > rr.right)) row.scrollLeft += br.left - rr.left - 16;
+  }
+}
+
+function setTopic(t) {
+  if (!okT(t)) return;
+  S.topic = t; P.topic = t; save();
+  pressed(); newRound('all'); newDeck();
+}
+
+function counts() {
+  $('#nq').textContent = Q.length;
+  $('#nf').textContent = F.length;
+  $('#nt').textContent = Object.keys(TOP).length;
+}
+
+function newRound(mode, ids) {
+  S.mode = mode;
+  if (ids) S.order = shuf(ids);
+  else {
+    let pool = Q.filter(inT);
+    if (mode === 'missed') pool = pool.filter(q => P.hist[q.id] === 0);
+    pool = shuf(pool);
+    pool = pool.filter(q => P.hist[q.id] !== 1).concat(pool.filter(q => P.hist[q.id] === 1));
+    const n = +P.size || 0;
+    S.order = (mode === 'all' && n ? pool.slice(0, n) : pool).map(q => q.id);
+  }
+  S.idx = 0; S.picks = {}; S.perms = {};
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = $('#qcard'), total = S.order.length;
+  if (!total) {
+    box.innerHTML = `<p class="qtext">${S.mode === 'missed' ? 'No missed questions here.' : 'No questions here yet.'}</p><div class="qnav"><button type="button" class="go" data-act="new">Start a new round</button></div>`;
+  } else if (S.idx >= total) {
+    const miss = S.order.filter(id => S.picks[id] !== QI[id].a);
+    const right = total - miss.length;
+    box.innerHTML = `<p class="meta"><span>Round complete</span><span class="tag">${esc(nameOf(S.topic))}</span></p>
+      <p class="big">${right} / ${total} correct</p>
+      ${miss.length ? `<h3>Review what you missed</h3><ul class="rev">${miss.map(id => { const q = QI[id]; return `<li><span>${fmt(q.q)}</span>${q.code.length ? `<pre><code>${esc(q.code.join('\n'))}</code></pre>` : ''}<b>${fmt(q.c[q.a])}</b><em>${fmt(q.e)}</em></li>`; }).join('')}</ul>` : '<p>A perfect round.</p>'}
+      <div class="qnav">${miss.length ? `<button type="button" class="go" data-act="retry">Retry the ${miss.length} missed</button>` : ''}<button type="button" class="btn" data-act="new">New round</button></div>`;
+  } else {
+    const q = QI[S.order[S.idx]];
+    const perm = S.perms[q.id] || (S.perms[q.id] = shuf(q.c.map((_, i) => i)));
+    const pick = S.picks[q.id], done = pick !== undefined, good = pick === q.a;
+    const label = S.mode === 'missed' ? 'Missed questions · ' : S.mode === 'retry' ? 'Retry · ' : '';
+    box.innerHTML = `<p class="meta"><span>${label}Question ${S.idx + 1} of ${total}</span><span class="tag">${esc(TOP[q.t])}</span></p>
+      <h2 class="qtext">${fmt(q.q)}</h2>
+      ${q.code.length ? `<pre><code>${esc(q.code.join('\n'))}</code></pre>` : ''}
+      <ol class="ch">${perm.map((o, k) => `<li><button type="button" data-o="${o}" class="${done ? (o === q.a ? 'ok' : o === pick ? 'no' : 'dim') : ''}"${done ? ' disabled' : ''}><b>${'ABCDEF'[k]}</b><span>${fmt(q.c[o])}</span></button></li>`).join('')}</ol>
+      ${done ? `<div class="fb ${good ? 'ok' : 'no'}" role="status"><b>${good ? 'Correct.' : 'Not quite.'}</b> ${fmt(q.e)}${gloss(q.q, q.e, ...q.c)}</div>
+      <div class="qnav"><button type="button" class="go" data-act="next">${S.idx + 1 < total ? 'Next question' : 'See results'}</button></div>` : `<p class="hint">Pick an answer, or press 1 to ${q.c.length}.</p>`}`;
+  }
+  side();
+}
+
+function side() {
+  const ans = S.order.filter(id => S.picks[id] !== undefined);
+  $('#sc').textContent = ans.filter(id => S.picks[id] === QI[id].a).length;
+  $('#sa').textContent = ans.length;
+  $('#sbar').style.width = (S.order.length ? ans.length / S.order.length * 100 : 0) + '%';
+  $('#sleft').textContent = S.order.length ? `${S.order.length - ans.length} of ${S.order.length} left in this round` : '';
+  const row = (t, cls) => {
+    const qs = Q.filter(q => inSel(q, t)), r = qs.filter(q => P.hist[q.id] === 1).length;
+    return `<button type="button" class="m ${cls}" data-t="${t}" aria-pressed="${S.topic === t}"><span>${esc(nameOf(t))}</span><b>${r}/${qs.length}</b><span class="trk"><span style="width:${qs.length ? r / qs.length * 100 : 0}%"></span></span></button>`;
+  };
+  $('#mastery').innerHTML = Object.keys(LES).map(l => row(l, 'ml') + LES[l].map(t => row(t, 'mt')).join('')).join('');
+  const nm = Q.filter(q => inT(q) && P.hist[q.id] === 0).length;
+  $('#missed').textContent = nm ? `Practice ${nm} missed` : 'Nothing missed yet';
+  $('#missed').disabled = !nm;
+}
+
+function toCard() {
+  const c = $('#qcard');
+  if (c.getBoundingClientRect().top < 60) c.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
+}
+
+function choose(o) {
+  const q = QI[S.order[S.idx]];
+  if (!q || S.picks[q.id] !== undefined) return;
+  S.picks[q.id] = o;
+  P.hist[q.id] = o === q.a ? 1 : 0;
+  save();
+  renderQuiz();
+  const n = $('#qcard [data-act=next]');
+  if (n) n.focus({preventScroll: true});
+}
+
+function newDeck() {
+  S.deck = shuf(F.filter(c => inT(c) && !P.known[c.id]).map(c => c.id));
+  S.flip = false; S.undo = [];
+  renderCards();
+}
+
+function renderCards() {
+  const all = F.filter(inT), kn = all.filter(c => P.known[c.id]).length, hasCards = S.deck.length > 0;
+  $('#fcstat').textContent = `${S.deck.length} to go · ${kn} of ${all.length} marked known`;
+  $('#flip').hidden = !hasCards || S.flip;
+  $('#again').hidden = !hasCards || !S.flip;
+  $('#got').hidden = !hasCards || !S.flip;
+  $('#undo').hidden = !S.undo.length;
+  const box = $('#fc');
+  if (!hasCards) {
+    box.innerHTML = `<p class="term">All ${all.length} cards marked known.</p><p class="ans">Reset these cards to study them again, or pick another lesson or topic.</p>`;
+    return;
+  }
+  const c = FI[S.deck[0]];
+  box.innerHTML = `<p class="meta"><span class="tag">${esc(TOP[c.t])}</span></p><p class="term">${fmt(c.f)}</p>` + (S.flip ? `<div class="ans"><p>${fmt(c.b)}</p>${gloss(c.f, c.b)}</div>` : '<p class="hint">Say the answer to yourself, then show it.</p>');
+}
+
+function flip() {
+  if (!S.deck.length || S.flip) return;
+  S.flip = true; renderCards();
+  $('#got').focus({preventScroll: true});
+}
+function again() {
+  if (!S.flip) return;
+  const id = S.deck.shift();
+  S.deck.splice(Math.min(3, S.deck.length), 0, id);
+  S.undo.push({id});
+  S.flip = false; renderCards();
+  $('#flip').focus({preventScroll: true});
+}
+function got() {
+  if (!S.flip) return;
+  const id = S.deck.shift();
+  P.known[id] = 1; save();
+  S.undo.push({id, got: 1});
+  S.flip = false; renderCards();
+  if (!$('#flip').hidden) $('#flip').focus({preventScroll: true});
+}
+function undo() {
+  const u = S.undo.pop();
+  if (!u) return;
+  if (u.got) { delete P.known[u.id]; save(); }
+  else { const i = S.deck.indexOf(u.id); if (i >= 0) S.deck.splice(i, 1); }
+  S.deck.unshift(u.id);
+  S.flip = true; renderCards();
+}
+
+function view() {
+  const h = location.hash.slice(1);
+  return VIEWS.includes(h) ? h : h.startsWith('n-') ? 'notes' : 'quiz';
+}
+function route() {
+  const v = view(), h = location.hash.slice(1);
+  const el = h && !VIEWS.includes(h) ? document.getElementById(h) : null;
+  for (const x of VIEWS) {
+    $('#v-' + x).hidden = x !== v;
+    $('#t-' + x).setAttribute('aria-current', x === v ? 'page' : 'false');
+  }
+  pressed();
+  if (el) el.scrollIntoView();
+  else { const y = $('header').offsetHeight; if (scrollY > y) scrollTo(0, y); }
+}
+
+$('#qcard').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.o !== undefined) choose(+b.dataset.o);
+  else if (b.dataset.act === 'next') { S.idx++; renderQuiz(); toCard(); const f = $('#qcard .ch button'); if (f) f.focus({preventScroll: true}); }
+  else if (b.dataset.act === 'new') { newRound('all'); toCard(); }
+  else if (b.dataset.act === 'retry') { newRound('retry', S.order.filter(id => S.picks[id] !== QI[id].a)); toCard(); }
+});
+$('#newr').addEventListener('click', () => newRound('all'));
+$('#missed').addEventListener('click', () => newRound('missed'));
+$('#size').addEventListener('change', e => { P.size = +e.target.value; save(); newRound('all'); });
+let arm = 0;
+$('#clear').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!arm) {
+    b.textContent = 'Click again to clear';
+    arm = setTimeout(() => { arm = 0; b.textContent = 'Clear quiz history'; }, 3000);
+    return;
+  }
+  clearTimeout(arm); arm = 0;
+  P.hist = {}; save();
+  b.textContent = 'History cleared';
+  side();
+});
+$('#fc').addEventListener('click', flip);
+$('#flip').addEventListener('click', flip);
+$('#again').addEventListener('click', again);
+$('#got').addEventListener('click', got);
+$('#undo').addEventListener('click', undo);
+$('#fcreset').addEventListener('click', () => { for (const c of F.filter(inT)) delete P.known[c.id]; save(); newDeck(); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-t]');
+  if (t) setTopic(t.dataset.t);
+});
+document.addEventListener('keydown', e => {
+  const tg = e.target instanceof Element ? e.target : document.body;
+  if (e.metaKey || e.ctrlKey || e.altKey || tg.closest('input, select, textarea')) return;
+  const v = view();
+  if (v === 'quiz' && e.key.length === 1) {
+    let n = '1234'.indexOf(e.key);
+    if (n < 0) n = 'abcd'.indexOf(e.key.toLowerCase());
+    const b = n >= 0 ? $$('#qcard .ch button')[n] : null;
+    if (b && !b.disabled) { e.preventDefault(); b.click(); }
+  } else if (v === 'cards') {
+    if (e.key === ' ' && !tg.closest('button, a')) { e.preventDefault(); flip(); }
+    else if (e.key === '1') again();
+    else if (e.key === '2') got();
+  }
+});
+addEventListener('hashchange', route);
+
+function start(d) {
+  $('#size').value = String(P.size);
+  const s = d && d.S;
+  if (s && Array.isArray(s.order)) {
+    Object.assign(S, s);
+    if (!okT(S.topic)) S.topic = 'all';
+    S.order = S.order.filter(id => QI[id]);
+    S.deck = (S.deck || []).filter(id => FI[id]);
+    S.undo = (S.undo || []).filter(u => FI[u.id]);
+    if (S.idx > S.order.length) S.idx = S.order.length;
+    counts(); chips(); renderQuiz(); renderCards();
+  } else {
+    counts(); chips(); newRound('all'); newDeck();
+  }
+  route();
+}
+window.claude?.hot?.snapshot?.(() => ({S: JSON.parse(JSON.stringify(S))}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
